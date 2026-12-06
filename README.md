@@ -1,0 +1,27 @@
+# VibeRigor-Paper
+
+给 Agent 一套分阶段、需人工确认的工程流程，推动一篇论文从头到尾完成（Skill 前缀 `vp-`）。第一个目标是硕士学位论文，Word 优先，LaTeX 随后。仓库名和前缀是占位名。
+
+设计文档：[docs/paper-edition-design.md](docs/paper-edition-design.md)（已批准）。
+第三方内容声明：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。收录的上游 Skill：[UPSTREAM.md](UPSTREAM.md)。
+
+骨架从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。
+
+## 当前进度
+
+| 批次 | 内容 | 状态 |
+|---|---|---|
+| 1 | 骨架：`vp-onboard`、`vp-workflow-setup`、`vp-rule-intake`，通用的 `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion` | 已完成（v0.1.0，未经真实论文验证） |
+| 2 | Word 载体适配 | 未开始 |
+| 3–9 | 前置阶段、任务流程核心、引用核验与 AI 记录、小问题与结构重组、意见回应与交付、分叉与取舍、LaTeX | 未开始 |
+
+## 自检与测试
+
+```sh
+python tools/check.py
+python -m unittest discover -s tests
+```
+
+## 环境
+
+脚本用 Python（标准库）。缺 Python、网络、pandoc、LaTeX 或 Word 时，对应的检查降级为人工核验记录；`python skills/vp-onboard/scripts/detect_env.py` 会列出缺什么和降级方式。

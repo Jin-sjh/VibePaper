@@ -1,0 +1,24 @@
+{
+  "targets": [],
+  "projectType": null,
+  "paper": {
+    "start": null,
+    "medium": null,
+    "form": "thesis",
+    "mainFile": null
+  },
+  "env": null,
+  "paths": {
+    "index": ".vp/README.md",
+    "state": ".vp/state/workflow-state.md",
+    "workflow": null,
+    "engine": null,
+    "templates": null,
+    "rules": null,
+    "intake": ".vp/rules/intake",
+    "projectArtifacts": ".vp/artifacts/project",
+    "tasks": null
+  },
+  "files": {},
+  "version": null
+}
