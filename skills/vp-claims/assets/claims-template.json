@@ -1,0 +1,19 @@
+{
+  "questions": [
+    {
+      "id": "RQ1",
+      "question": "",
+      "type": "confirmatory",
+      "hypothesis": "",
+      "why": "",
+      "current_evidence": "",
+      "missing_evidence": "",
+      "supports": "",
+      "falsifies": "",
+      "next_action": "",
+      "decision": "read more"
+    }
+  ],
+  "evidence": [],
+  "claims": []
+}

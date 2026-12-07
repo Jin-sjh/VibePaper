@@ -27,6 +27,13 @@
 - 用到的文件：`references/standards/standards-and-template-resolution.md`（来源优先级、冲突处理表、输出约定）、`references/standards/style-extraction.md`（样式观察的区分方式）
 - 位置与改动：`skills/vp-rule-intake/references/conflict-priority.md`。内容为改写：来源类别对应本仓库清单的 `kind` 字段，国标版本的处理、冲突表和五部分输出沿用其结构，增加“同一级互相矛盾列给用户”一行；样式观察一节只借区分已观察与未确认的做法，没有借其脚本。
 
+### 第 3 批复用的 MIT 项目
+
+| 项目 | 固定提交 | 用到的文件 | 改动 |
+|---|---|---|---|
+| galaxy-dawn/claude-scholar（Copyright (c) 2026 Gaorui Zhang，MIT） | `a37613ce49bd3e1fafce05cd47ac804bc9d5d04f`，2026-12-07 读取 | `skills/research-ideation/references/research-contract.md` | 数据模型（研究问题卡、证据记录、论断候选、来源可信度、晋升门、强度规则）译成中文并改成 JSON 键，位于 `skills/vp-claims/references/claim-record.md`；`claims.py` 的校验规则是本仓库自己写的，其中“项目笔记强度上限 observed”“仅摘要强度上限 speculative”“strong 需两条证据”“升级必须带证据”是本仓库增加的 |
+| research-equality/re-paper-writing（Copyright (c) 2026 Research-Equality，MIT） | `4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f`，2026-12-07 读取 | `skills/claim-evidence-map/SKILL.md` | 只借支持状态的三级划分与“没有锚点不得算有证据”“优先收窄论断”的规则；其 `high-risk-zones.md` 没有读；第四个标签“证据与论断不一致”是本仓库增加的 |
+
 ### 代码版 VibeRigor
 
 - 许可证：MIT，Copyright (c) 2026 ZeroSun（与本仓库同一作者）
@@ -63,7 +70,6 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
-| 3 | claude-scholar `research-contract.md`、re-paper-writing `claim-evidence-map` | MIT |
 | 4 | pedrohcgs `verify-claims`、`adjudicate-review` | MIT |
 | 5 | alterlab-citation-verifier、kalarislabs DataCite 与撤稿检查、shaishav PARTIAL-PASS 与 `verify-results` | MIT、Apache-2.0 |
 | 6 | re-paper-writing `reverse-outline-flow-check`、nature-skills `consistency-sweep` 与 polishing 诊断 | MIT、Apache-2.0 |

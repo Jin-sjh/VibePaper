@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.3.0
+
+- **变化**：第 3 批（前置阶段）：新增 `vp-scope`、`vp-literature`、`vp-claims`、`vp-study-design`、`vp-inventory`。论断与证据有了权威记录 `.vp/state/claims.json` 和校验脚本 `claims.py`（五点晋升门、禁止悄悄升级强度、正式论断须用户确认）。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认五个新 Skill 已装；`.vp/workflow/engine.md` 重新项目化，前置阶段五行改为可用；已手写过 `claims.md` 或 `.vp/state/` 下论断记录的项目，按 `vp-claims` 的记录格式迁成 `claims.json` 并运行 `validate`。
+- **进行中的任务**：无
+
 ## 0.2.0
 
 - **变化**：第 2 批（Word 载体）：新增 `vp-medium-word`（只读检查 `.docx`、文本镜像、基线与标题漂移比对、`check` 核对模板里可量化的格式条款、带校验的备份）；清单条目可带 `metric` 字段。不提供自动写回 Word。

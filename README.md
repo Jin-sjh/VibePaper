@@ -13,7 +13,8 @@
 |---|---|---|
 | 1 | 骨架：`vp-onboard`、`vp-workflow-setup`、`vp-rule-intake`，通用的 `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion` | 已完成（v0.1.0，未经真实论文验证） |
 | 2 | Word 载体适配：`vp-medium-word`（只读检查、基线与标题漂移、格式核对；不写回 Word） | 已完成（v0.2.0，只用合成文档测过，未经真实论文验证） |
-| 3–9 | 前置阶段、任务流程核心、引用核验与 AI 记录、小问题与结构重组、意见回应与交付、分叉与取舍、LaTeX | 未开始 |
+| 3 | 前置阶段：`vp-scope`、`vp-literature`、`vp-claims`（含 `claims.py`）、`vp-study-design`、`vp-inventory` | 已完成（v0.3.0，只用合成数据测过） |
+| 4–9 | 任务流程核心、引用核验与 AI 记录、小问题与结构重组、意见回应与交付、分叉与取舍、LaTeX | 未开始 |
 
 ## 自检与测试
 
