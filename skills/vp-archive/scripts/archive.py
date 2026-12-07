@@ -5,6 +5,7 @@
   archive.py confirm NAME 6 --by user   run gate 6, then record the user's confirmation
   archive.py archive NAME --by user  run gate 7, record stage 7, move the directory to .vp/tasks/archive/YYYY-MM-DD-NAME/
 
+Archiving also records the task as a change under the current version (vp-version), when that skill is installed.
 Run from the project root, or pass --root. Standard library only. It reads and writes the same
 task.json as task.py (vp-propose) and verify.py (vp-verify).
 The gate reads the claim record but does not decide whether a claim deserves to be formal:
@@ -14,6 +15,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -145,6 +147,17 @@ def cmd_confirm(args):
     return 0
 
 
+def record_change(root, target):
+    """Record the archived task as a change under the current version (vp-version). Never blocks the archive."""
+    script = Path(__file__).resolve().parent.parent.parent / "vp-version" / "scripts" / "version.py"
+    if not script.exists():
+        print("note: vp-version is not installed; the archived task was not recorded as a change")
+        return
+    result = subprocess.run([sys.executable, str(script), "--root", str(root), "from-task", str(target)], capture_output=True, text=True, encoding="utf-8")
+    text = (result.stdout + result.stderr).strip()
+    print(text if result.returncode == 0 else f"note: could not record the change ({text.splitlines()[-1] if text else 'failed'}); record it by hand with version.py change add")
+
+
 def cmd_archive(args):
     require_user(args)
     if not show(gate_checks(args.root, args.name, 7)):
@@ -157,6 +170,7 @@ def cmd_archive(args):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.move(str(task_dir(args.root, args.name)), str(target))
     print(f"archived to {target}")
+    record_change(args.root, target)
     print("record the new directory in the execution record, then commit per the commit convention")
     return 0
 

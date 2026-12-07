@@ -27,6 +27,7 @@
 | 行政节点清单 | `.vp/artifacts/project/delivery-checklist.md`，由模板入库生成 |
 | 范围外问题清单 | `.vp/state/issues.json`（脚本读写）与由它生成的 `.vp/issues.md`（人读），第一次记录时由 `vp-issue-capture` 创建 |
 | 决策记录（分叉与取舍） | `.vp/artifacts/project/decisions.md` |
+| 版本记录与快照 | `.vp/state/versions.json`（脚本读写）与 `.vp/versions/<版本号>/`（文稿和 `.vp/state` 的快照）、`.vp/versions/_safety/`（恢复前自动留的安全快照），由 `vp-version` 创建；不是受管文件 |
 | 论文主文件的备份 | `.vp/backup/`（带时间戳，不是受管文件）；载体能力清单另有规定时按它 |
 | 技能目录、检查脚本 | 各工具和 Agent 的原生位置 |
 

@@ -9,6 +9,10 @@ description: 学位论文的行政节点与提交：记录开题、中期检查�
 
 状态记在 `.vp/state/milestones.json`，人读版 `.vp/artifacts/project/delivery-status.md` 由脚本生成，不手改。脚本是 `scripts/submit.py`（在项目根运行，`--root` 指定别处）。
 
+## 先问是否发版
+
+提交、送审之前运行 `version.py remind --before submit`；脚本建议发版时，问用户要不要把这一稿推成一个版本（送审版最好有独立快照）。用户不要就跳过。
+
 ## 记录节点
 
 ```sh

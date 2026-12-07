@@ -47,6 +47,14 @@ python <vp-fix 目录>/scripts/fixcheck.py record --class language --where "摘�
 
 记录在 `.vp/state/fixes.json`，一行一条；阶段小结里写本次改了哪些、检查结果、遗留。
 
+## 记入版本
+
+修复完成并留好记录后，用 `vp-version` 记一条 change，让之后恢复旧版时知道丢掉了什么：
+
+```sh
+python <vp-version 目录>/scripts/version.py change add --source "<问题编号或简述>" --summary "改了什么" --level L1 --kind fix
+```
+
 ## 脚本能做什么、不能做什么
 
 能挡住：改后数字、单位、引用标记、交叉引用、指定术语的出现次数变了；提示情态词变化。

@@ -123,6 +123,9 @@ def gate_lines(root):
     # 6b forks
     code, text = run("vp-alternatives/scripts/alternatives.py", "gate", root=root)
     add(code == 0, "every fork is decided, merged, regressed and archived (or none was opened)" if code == 0 else f"forks: {last_line(text, 4) or 'failed'}")
+    # 6c versions: anything a restore flagged for re-verification
+    code, text = run("vp-version/scripts/version.py", "gate", root=root)
+    add(code == 0, "nothing flagged by a version restore is still waiting for re-verification" if code == 0 else f"versions: {last_line(text, 4) or 'failed'}")
     # 7 manual checks and disclosure
     state = load_state(root)
     for name, what in MANUAL.items():

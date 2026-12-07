@@ -34,6 +34,14 @@ python <vp-restructure 目录>/scripts/restructure.py gate <记录目录>
 
    通过后输出阶段小结（产物、验证、未解决、下一步），等用户确认；项目是 Git 仓库时按提交约定提交。
 
+## 记入版本
+
+重组结束、回归通过后，记一条 change（`--kind restructure`）。它会触发 `vp-version` 的发版提醒；是否推新版本由用户决定：
+
+```sh
+python <vp-version 目录>/scripts/version.py change add --source "<重组名>" --summary "拆分了第3章" --kind restructure
+```
+
 ## 脚本能做什么、不能做什么
 
 能挡住：没有备份记录、重组声明改了论断、没有用户确认的大纲、记录文件缺失或占位没清、重组后标题与确认的大纲不符、纯移动时段落丢失、重复或被改。
