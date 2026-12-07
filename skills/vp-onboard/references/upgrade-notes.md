@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.7.0
+
+- **变化**：第 7 批（意见回应、提交、答辩、收尾）：新增 `vp-respond`（`respond.py`：响应文档与分诊表一致、改动文字确实在修订稿里）、`vp-submit`（`submit.py`：行政节点记录与盲审版残留检查）、`vp-defense`（`defense.py`：讲稿计时、问答预案、幻灯片图表来源）、`vp-assemble`（`assemble.py`：最终完整性门，汇总论断、任务、引用、AI 记录、问题清单、行政节点和人工核验记录）。新增状态文件 `.vp/state/milestones.json`、`.vp/state/assemble.json`。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认四个新 Skill 已装；`.vp/workflow/engine.md` 重新项目化，四行改为可用；`.vp/workflow/paper-flow.md` 的收尾阶段按新的 `closing.md` 更新；已手工写过响应文档的项目，核对每条的“处理”与 `triage.json` 一致后运行 `respond.py check`。
+- **进行中的任务**：无
+
 ## 0.6.0
 
 - **变化**：第 6 批：新增 `vp-fix`（小问题，`fixcheck.py`：语言改动后检查数字、引用标记、交叉引用、术语有没有变）、`vp-restructure`（结构重组，`restructure.py`：标题顺序对账、段落一个不少、记录门禁）、`vp-issue-capture`（范围外问题，`issues.py`）。范围外问题的权威记录改为 `.vp/state/issues.json`，`.vp/issues.md` 由它生成；`vp-archive` 的交付门会检查本任务记下的问题都已由用户决定。

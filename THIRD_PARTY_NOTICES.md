@@ -95,6 +95,16 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 | lingzhi227/agent-research-skills | 无许可证 | 无具体内容 |
 | mrilikecoding 的 argument-audit | 无许可证 | 论证审计的角度 |
 
+## 第 7 批：只借做法（未复制文字或代码）
+
+| 来源 | 提交 | 许可证 | 读了什么 | 借了什么 | 落点 |
+|---|---|---|---|---|---|
+| shaishavmaisuria/research-paper-lifecycle-skills `write-rebuttal` | `cf30d6452cc6fd0570dd760eb65696f4a3485398` | Apache-2.0 | `SKILL.md`、`references/response-patterns.md`、`references/revise-and-resubmit.md`；脚本 `check_coverage.py`、`check_budget.py` 没读 | 点编号与锚点、按批评类型的回应做法、改稿后写变更清单、过去式可核对、不隐瞒真实问题 | `skills/vp-respond/`（自己重写，对象改为导师、盲审、委员会；不用字数和页数规则） |
+| shaishavmaisuria/research-paper-lifecycle-skills `rehearse-qa` | `cf30d6452cc6fd0570dd760eb65696f4a3485398` | Apache-2.0 | `SKILL.md`；`scripts/qa_drill.py`、`grade_answers.py` 和 references 没读 | 一次一问、答案先行、诚实优先、不虚构文献、预案要覆盖最不想被问的问题 | `skills/vp-defense/` 第 4、5 节（自己写） |
+| pedrohcgs/claude-code-my-workflow `respond-to-referees` | `fe7077463c06e6d1572bb6c13d1b00525a4ff28e` | MIT | `SKILL.md`；`templates/` 目录没有内容可读 | 改动位置要去修订稿里核对（防编造“已在某页补充”）、四类覆盖标签的思路、没响应的意见必须点名 | `skills/vp-respond/scripts/respond.py` 的 `--after` / `--before` 核对（自己写） |
+
+没读到的来源：boom5426 `triage-and-stance` 与 `final-audit`、thesis-defense-pptx 的质量门没有克隆，也没读内容，没有借用任何东西；`vp-defense` 的幻灯片图表来源检查、讲稿计时、预案检查，以及 `vp-submit`、`vp-assemble` 全部是自己写的。上述来源的字数、页数、期刊格式规则没有借用。
+
 ## 后续批次预定复用（尚未复制）
 
 下列来源在对应批次开工前，必须先在固定提交上重读并补记提交哈希，才能搬文字或脚本：
@@ -102,6 +112,6 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
 | 5（数字核对部分） | shaishav `verify-results`（只读了 SKILL.md，脚本没读，数字核对尚未建） | Apache-2.0 |
-| 7 | shaishav `write-rebuttal`、boom5426 `triage-and-stance` 与 `final-audit`、pedrohcgs `respond-to-referees`、thesis-defense-pptx 质量门 | Apache-2.0、MIT |
+| 7（未读部分） | boom5426 `triage-and-stance` 与 `final-audit`、thesis-defense-pptx 质量门（第 7 批没读，需要时再在固定提交上读） | MIT、Apache-2.0 |
 
 Apache-2.0 的文件搬进来时，保留版权声明并在本文件逐条写明变更说明。
