@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.2.0
+
+- **变化**：第 2 批（Word 载体）：新增 `vp-medium-word`（只读检查 `.docx`、文本镜像、基线与标题漂移比对、`check` 核对模板里可量化的格式条款、带校验的备份）；清单条目可带 `metric` 字段。不提供自动写回 Word。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：论文载体是 Word 的项目，重新运行安装核对，确认 `vp-medium-word` 已装；`.vp/workflow/engine.md` 需要重新项目化，把 Word 载体一行改为可用。已有的 `checklist.json` 不用改，没有 `metric` 的 script 条目会在 `check` 里列为“未核对”。
+- **进行中的任务**：无
+
 ## 0.1.0
 
 - **变化**：第一个版本，第 1 批（骨架）：`vp-onboard`、`vp-workflow-setup`、`vp-rule-intake`，以及从代码版收录的 `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion`。其余 Skill 在 Engine 里记为“待建”。

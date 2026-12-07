@@ -43,6 +43,7 @@
 - `scope`：适用范围，如“全文正文”“摘要”“参考文献”“第 1 章”。
 - `status`：初始 `pending`；检查后为 `PASS`、`FAIL`、`NEEDS-LLM`（脚本给不出结论，转语言模型）、`MODULE`（交给模块检查）、`MANUAL`（等人工）、`SKIP`（本论文不适用，写明原因）。
 - `threshold`：脚本判定的数值阈值 `{value, unit, buffer}`，`buffer` 默认 0.10，即 ±10% 内视为接近，报警告而不是失败；样式类阈值（字体、字号）按精确值比对时 `buffer` 写 0。**没有阈值的条目不能用 `script`，退回 `llm`。**
+- `metric`：只给 `method: script` 的条目，指明脚本量哪个指标，由载体 Skill 解释。Word 载体已实现 `body_font_size_pt`、`body_line_spacing`、`body_first_line_indent_chars`、`heading1_size_pt`、`heading2_size_pt`、`heading3_size_pt`、`margin_top_cm`、`margin_bottom_cm`、`margin_left_cm`、`margin_right_cm`。script 条目没有 `metric` 时载体核对会把它列为未核对，不算通过。
 - `tags`：`default_not_school_confirmed`、`needs_confirmation`（来源不清或不官方，不强制执行，列给用户）、`layout_review`（需要 Word 或 PDF 目视确认的版面项）。
 
 ## 流程要求

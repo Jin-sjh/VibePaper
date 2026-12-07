@@ -34,6 +34,18 @@
 - 用到的内容：接入、升级、manifest、执行记录、Engine 的结构与大部分措辞（`vp-onboard`、`vp-workflow-setup`），三层规则体系的做法（`vp-rule-intake`）
 - 改动：目录改为 `.vp/`，受管区块标记改为 `vp:begin`/`vp:end`；脚本由 Node 改写为 Python；流程文本按论文场景重写。
 
+### 第 2 批读过并借鉴思路的 MIT 项目（未复制文字或代码）
+
+这三个项目在 2026-12-07 于下列固定提交上读过。`vp-medium-word` 的脚本和文字都是本仓库自己写的（Python 标准库，没有用它们的依赖 python-docx、lxml），这里只登记借鉴了什么。
+
+| 项目 | 固定提交 | 许可证 | 借鉴的思路 | 落在哪里 |
+|---|---|---|---|---|
+| the-shy123456/thesis-docx | `df5ad2e8c5e786ecf4fcfd8023b6ed4f789a38dc` | MIT | `scripts/audit_docx_ooxml.py` 的隐藏格式检查角度：标题直接缩进覆盖样式、`firstLineChars`、REF 域结果多片段 | `skills/vp-medium-word/scripts/docx_inspect.py` 的 `audit`，`references/audit-flags.md` |
+| JustNSim/cn-thesis-docx-skills | `5f28e8e5fcdcd1421b60cb91876068cc08c16680` | MIT | `references/template-policy.md`：在模板副本上工作、不覆盖原文件、结构性改动前带时间戳备份、域更新后无法目视验证时要如实报告 | `vp-medium-word` 的备份与“写回”边界规则；其标题漂移比对脚本没有读，`diff-outline` 是自己的实现 |
+| UmmItKin/ummitstack | `35c7942986b539e93d6cdd6e3b8e41b20c0303f5` | MIT | `skills/docx-reverse-pandoc/references/notes.md`：Word 转文本会丢什么（域、批注、修订、空段落、文本框、公式等） | `skills/vp-medium-word/references/pandoc-loss.md`（改写，且把对方“已测试”的结论降为“可能”） |
+
+zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该来源仍只用于第 1 批已登记的两个文件。
+
 ## 只借思路、自己重写（未复制文字或代码）
 
 下列项目的许可证不允许直接复用，或没有许可证。本仓库只参考它们的方法，用自己的措辞和结构重写。
@@ -51,7 +63,6 @@
 
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
-| 2 | cn-thesis-docx-skills（模板安全编辑、标题漂移对比）、thesis-docx `audit_docx_ooxml.py`、ummitstack pandoc 损耗表、zyhsechub 批注提取 | MIT |
 | 3 | claude-scholar `research-contract.md`、re-paper-writing `claim-evidence-map` | MIT |
 | 4 | pedrohcgs `verify-claims`、`adjudicate-review` | MIT |
 | 5 | alterlab-citation-verifier、kalarislabs DataCite 与撤稿检查、shaishav PARTIAL-PASS 与 `verify-results` | MIT、Apache-2.0 |
