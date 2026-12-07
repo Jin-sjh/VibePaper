@@ -25,7 +25,7 @@
 | 跨任务的论文资料 | `.vp/artifacts/project/`，见“论文资料” |
 | 单个任务的全部文档 | `.vp/tasks/<任务名>/` |
 | 行政节点清单 | `.vp/artifacts/project/delivery-checklist.md`，由模板入库生成 |
-| 范围外问题清单 | `.vp/issues.md`，第一次记录时由 `vp-issue-capture` 创建 |
+| 范围外问题清单 | `.vp/state/issues.json`（脚本读写）与由它生成的 `.vp/issues.md`（人读），第一次记录时由 `vp-issue-capture` 创建 |
 | 决策记录（分叉与取舍） | `.vp/artifacts/project/decisions.md` |
 | 论文主文件的备份 | `.vp/backup/`（带时间戳，不是受管文件）；载体能力清单另有规定时按它 |
 | 技能目录、检查脚本 | 各工具和 Agent 的原生位置 |

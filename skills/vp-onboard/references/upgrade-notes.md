@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.6.0
+
+- **变化**：第 6 批：新增 `vp-fix`（小问题，`fixcheck.py`：语言改动后检查数字、引用标记、交叉引用、术语有没有变）、`vp-restructure`（结构重组，`restructure.py`：标题顺序对账、段落一个不少、记录门禁）、`vp-issue-capture`（范围外问题，`issues.py`）。范围外问题的权威记录改为 `.vp/state/issues.json`，`.vp/issues.md` 由它生成；`vp-archive` 的交付门会检查本任务记下的问题都已由用户决定。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认三个新 Skill 已装；`.vp/workflow/engine.md` 和任务流程重新项目化；已手写过 `.vp/issues.md` 的项目，把条目用 `issues.py add` 迁入（旧文件会被重写，先备份）。
+- **进行中的任务**：无
+
 ## 0.5.0
 
 - **变化**：第 5 批：新增 `vp-citation-check`（`citations.py`：登记参考文献、联网查证、人工确认须有证据文件、硬门、正文对账）和 `vp-ai-ledger`（`ledger.py`：AI 使用记录、用户审阅、披露声明草稿、检查每个任务有记录）。引用和 AI 记录有了 `.vp/state/citations.json`、`.vp/state/ai-ledger.json`。数字核对仍没有专门脚本。

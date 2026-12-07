@@ -69,6 +69,13 @@ def gate_checks(root, name, stage):
             empty = [line.strip() for line in section.splitlines() if re.match(r"^- .+[：:]\s*$", line)]
             check(not empty, "every line of the 交付 section is filled in (write 无 when it does not apply)" if not empty else f"empty 交付 lines: {empty}")
             check(PLACEHOLDER not in section, "no placeholder left in the 交付 section")
+        issues_path = Path(root) / ".vp" / "state" / "issues.json"
+        if issues_path.exists():
+            try:
+                pending = [i["id"] for i in json.loads(issues_path.read_text(encoding="utf-8")).get("issues", []) if i.get("task") == name and not i.get("decision")]
+            except (json.JSONDecodeError, KeyError):
+                pending = ["issues.json unreadable"]
+            check(not pending, "every out-of-scope issue this task logged has a decision from the user" if not pending else f"issues without a user decision: {pending}")
         targets = task.get("targets", [])
         if task["kind"] == "claim" or targets:
             path = Path(root) / ".vp" / "state" / "claims.json"

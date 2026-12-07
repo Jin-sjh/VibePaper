@@ -16,7 +16,8 @@
 | 3 | 前置阶段：`vp-scope`、`vp-literature`、`vp-claims`（含 `claims.py`）、`vp-study-design`、`vp-inventory` | 已完成（v0.3.0，只用合成数据测过） |
 | 4 | 任务流程核心：`vp-propose`（含 `task.py`）、`vp-verify`（含 `verify.py`）、`vp-archive`（含 `archive.py`） | 已完成（v0.4.0，只用合成数据测过） |
 | 5 | 引用核验与 AI 记录：`vp-citation-check`（含 `citations.py`）、`vp-ai-ledger`（含 `ledger.py`）；数字核对仍是人工 | 已完成（v0.5.0，联网查证只抽测过几条，其余用合成数据测） |
-| 6–9 | 小问题与结构重组、意见回应与交付、分叉与取舍、LaTeX | 未开始 |
+| 6 | 小问题与结构重组：`vp-fix`（含 `fixcheck.py`）、`vp-restructure`（含 `restructure.py`）、`vp-issue-capture`（含 `issues.py`） | 已完成（v0.6.0，只用合成数据测过） |
+| 7–9 | 意见回应与交付、分叉与取舍、LaTeX | 未开始 |
 
 ## 自检与测试
 

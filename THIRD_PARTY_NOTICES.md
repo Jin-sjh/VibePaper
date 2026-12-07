@@ -54,6 +54,17 @@
 
 不是来源原有的、本仓库增加的：人工确认状态 `human-confirmed` 及其证据文件比对、年份差 1 年算相符、正文标记对账、`ledger.py` 的全部内容（AI 使用记录没有借用任何来源）。
 
+### 第 6 批读过并借鉴做法的项目（未复制文字或代码）
+
+两个来源在 2026-12-07 于下列固定提交上读过。`restructure.py`、`fixcheck.py`、`issues.py` 和各 `SKILL.md` 都是本仓库自己写的；Apache-2.0 的来源没有搬进任何文字或代码，不产生变更说明义务。
+
+| 项目 | 固定提交 | 许可证 | 读过的文件 | 借鉴的做法 | 落在哪里 |
+|---|---|---|---|---|---|
+| research-equality/re-paper-writing | `4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f` | MIT | `skills/reverse-outline-flow-check/SKILL.md`、`references/paragraph-relations.md`（`reverse-outline-template.md` 没读） | 反向大纲：每段一个信息、首句点明作用、相邻段落关系只取 cause、contrast、consequence、refinement、example，追溯不到章节目标的段落移走或删除；本仓库把它从段落层扩到章节层 | `skills/vp-restructure/`（`SKILL.md`、`assets/reverse-outline-template.md`） |
+| Yuan1z0825/nature-skills | `91f6da071e3b45b633cc75aaac52e19d3660d468` | Apache-2.0 | `skills/nature-shared/core/consistency-sweep.md`、`skills/nature-polishing/SKILL.md`、`static/core/failure-modes.md`（`scripts/check_consistency.py` 没读，`style-guardrails.md` 只看了一处） | 一致性检查的轴线（同一数量不同单位、数字精度、术语漂移）和“先修内容再修措辞、改后重查受影响处”的顺序；润色前先诊断这一节的任务、节本身不对不润色 | `skills/vp-fix/SKILL.md`、`scripts/fixcheck.py`（数字、单位、术语的计数检查是本仓库自己的实现）；`vp-verify` 的 `sweep` 已在第 4 批 |
+
+设计文档提到的 nature-polishing 的 hedging 校准，实际读到的内容很少（只有 `style-guardrails.md` 里一行“重组与 hedging 允许”），没有借用；情态词词表和“变化即转判断类”的做法是本仓库自己的。
+
 ### 代码版 VibeRigor
 
 - 许可证：MIT，Copyright (c) 2026 ZeroSun（与本仓库同一作者）
@@ -91,7 +102,6 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
 | 5（数字核对部分） | shaishav `verify-results`（只读了 SKILL.md，脚本没读，数字核对尚未建） | Apache-2.0 |
-| 6 | re-paper-writing `reverse-outline-flow-check`、nature-skills `consistency-sweep` 与 polishing 诊断 | MIT、Apache-2.0 |
 | 7 | shaishav `write-rebuttal`、boom5426 `triage-and-stance` 与 `final-audit`、pedrohcgs `respond-to-referees`、thesis-defense-pptx 质量门 | Apache-2.0、MIT |
 
 Apache-2.0 的文件搬进来时，保留版权声明并在本文件逐条写明变更说明。

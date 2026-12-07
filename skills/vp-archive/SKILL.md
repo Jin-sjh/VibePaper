@@ -11,7 +11,7 @@ description: 任务流程的阶段 6 交付与阶段 7 沉淀归档：把通过�
 
 1. **贡献点任务**：对每个目标论断，用 `vp-claims` 跑 `claims.py gate <ID>` 和 `validate`。通过晋升门的，把状态改为 `formal`，写 `confirmed_by: user` 和 `confirmed_on`，**只在用户于阶段小结里确认之后写**。不通过的，向用户说明哪一点没过，由用户决定降强度、补证据还是放弃（`discarded`）。
 2. **修订任务**：先改稿，再写响应文档 `response.md`（模板见 [响应模板](assets/response-template.md)）：每条意见一节，写处理、位置、改前改后、说明，改前改后从论文原文复制；末尾写给导师或委员会的一页说明。**没改的意见不要写成改了。**
-3. 问题清单（`.vp/issues.md`）里有待处理的条目时，请用户逐条决定处理、暂缓或放弃，把本任务记下的问题的编号和去向写进 `verification.md`。
+3. 问题清单里本任务记下的条目（`vp-issue-capture`，`issues.py list --open --task <任务名>`），请用户逐条决定处理、暂缓或放弃，用户说了才用 `issues.py decide` 记录；把编号和去向写进 `verification.md`。有未决条目时 `gate 6` 不通过。
 4. 填完 `verification.md` 的“交付”一节：论断记录同步、响应文档、范围外问题的去向、提交、分享、对外提交的实际状态。不适用的写“无”。
 5. 核对三者一致：论断记录、论文正文、`tasks.md`。摘要、结论里引用的论断必须是正式论断。
 
