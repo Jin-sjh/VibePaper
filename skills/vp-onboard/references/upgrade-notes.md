@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.4.0
+
+- **变化**：第 4 批（任务流程核心）：新增 `vp-propose`（阶段 1–3，`task.py`）、`vp-verify`（阶段 5，`verify.py`：核验包、裁定门、图表题注扫描）、`vp-archive`（阶段 6、7，`archive.py`）。任务目录有了 `task.json`，记录每个阶段的用户确认；脚本拒绝跳过阶段。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认三个新 Skill 已装；`.vp/workflow/engine.md` 重新项目化，三行改为可用；已手工建过任务目录的项目，在目录里补一个 `task.json`（格式见 `vp-propose/references/task-record.md`），已确认的阶段写进 `stages`，之后才能用脚本继续。
+- **进行中的任务**：无
+
 ## 0.3.0
 
 - **变化**：第 3 批（前置阶段）：新增 `vp-scope`、`vp-literature`、`vp-claims`、`vp-study-design`、`vp-inventory`。论断与证据有了权威记录 `.vp/state/claims.json` 和校验脚本 `claims.py`（五点晋升门、禁止悄悄升级强度、正式论断须用户确认）。

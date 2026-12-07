@@ -133,7 +133,7 @@ python <vp-onboard 的目录>/scripts/manifest.py stamp                   # 把�
 | `verification.md` | 证据记录、论断核验、裁定、一致性与引用检查、交付状态 | 3–6 |
 | `knowledge.md` | 本任务沉淀的经验 | 7 |
 
-修订任务另有 `source/`（原始意见）和响应文档。目录结构与文件格式的细则由 `vp-propose` 定义（第 4 批）。任务结束时整个目录移到 `.vp/tasks/archive/YYYY-MM-DD-<任务名>/`。
+修订任务另有 `source/`（原始意见）和响应文档。目录结构与文件格式的细则由 `vp-propose` 定义（见其 `references/task-record.md`）；另有 `task.json`（各阶段的用户确认，脚本读写）、`triage.json`（修订任务）、`verdicts.json`（阶段 5）。任务结束时整个目录移到 `.vp/tasks/archive/YYYY-MM-DD-<任务名>/`。
 
 ## 使用 Skill
 

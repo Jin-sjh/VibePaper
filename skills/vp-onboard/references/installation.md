@@ -34,7 +34,7 @@ Skills CLI 第一次使用前先运行 `npx --yes skills add --help`，以实际
 逐项核对，全部通过才算安装完成：
 
 1. [能力对照表](engine.md) 里状态为 `可用` 的每个 Skill，都能在目标 Agent 的项目技能目录里找到，目录名与 `SKILL.md` 的 `name` 一致。`待建` 的不算缺口，记为“待建”。
-2. 带子目录的 Skill 完整：`vp-onboard` 有 `scripts/`、`references/`、`assets/` 和 `VERSION`；`vp-workflow-setup` 有 `references/` 和 `assets/`；`vp-rule-intake` 有 `scripts/`、`references/`；`vp-medium-word` 有 `scripts/`、`references/`；`vp-claims` 有 `scripts/`、`references/`、`assets/`；`vp-scope`、`vp-literature`、`vp-study-design`、`vp-inventory` 有 `assets/`，`vp-inventory` 另有 `references/`。
+2. 带子目录的 Skill 完整：`vp-onboard` 有 `scripts/`、`references/`、`assets/` 和 `VERSION`；`vp-workflow-setup` 有 `references/` 和 `assets/`；`vp-rule-intake` 有 `scripts/`、`references/`；`vp-medium-word` 有 `scripts/`、`references/`；`vp-claims` 有 `scripts/`、`references/`、`assets/`；`vp-propose` 有 `scripts/`、`references/`、`assets/`；`vp-verify` 有 `scripts/`、`references/`；`vp-archive` 有 `scripts/`、`assets/`；`vp-scope`、`vp-literature`、`vp-study-design`、`vp-inventory` 有 `assets/`，`vp-inventory` 另有 `references/`。
 3. 用户级技能目录里没有与本体系同名或去掉 `vp-` 前缀后同名的 Skill。只列出目录名，不读内容也不修改；有同名的就列给用户，建议停用，是否处理由用户决定。
 4. 项目同时用代码版时，确认 `vr-` 与 `vp-` 两套 Skill 并存没有同名冲突。
 

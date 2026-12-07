@@ -34,6 +34,14 @@
 | galaxy-dawn/claude-scholar（Copyright (c) 2026 Gaorui Zhang，MIT） | `a37613ce49bd3e1fafce05cd47ac804bc9d5d04f`，2026-12-07 读取 | `skills/research-ideation/references/research-contract.md` | 数据模型（研究问题卡、证据记录、论断候选、来源可信度、晋升门、强度规则）译成中文并改成 JSON 键，位于 `skills/vp-claims/references/claim-record.md`；`claims.py` 的校验规则是本仓库自己写的，其中“项目笔记强度上限 observed”“仅摘要强度上限 speculative”“strong 需两条证据”“升级必须带证据”是本仓库增加的 |
 | research-equality/re-paper-writing（Copyright (c) 2026 Research-Equality，MIT） | `4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f`，2026-12-07 读取 | `skills/claim-evidence-map/SKILL.md` | 只借支持状态的三级划分与“没有锚点不得算有证据”“优先收窄论断”的规则；其 `high-risk-zones.md` 没有读；第四个标签“证据与论断不一致”是本仓库增加的 |
 
+### 第 4 批复用的 MIT 项目
+
+| 项目 | 固定提交 | 用到的文件 | 改动 |
+|---|---|---|---|
+| pedrohcgs/claude-code-my-workflow（Copyright (c) 2026 Pedro H. C. Sant'Anna，MIT） | `fe7077463c06e6d1572bb6c13d1b00525a4ff28e`，2026-12-07 读取 | `.claude/skills/verify-claims/SKILL.md`、`.claude/skills/verify-claims/evals/cases/fresh-context-independence.md`、`.claude/agents/claim-verifier.md`（读到“分级规则”一节之前）、`.claude/skills/adjudicate-review/SKILL.md` | 译成中文并按论文任务改写，落在 `skills/vp-verify/`：核验者看不到草稿（新鲜上下文，不是分叉）、论断按“论断与来源”成对核验、严重度 HIGH/MED/LOW/EXPLAINED、有 HIGH 不得报告已核验、来源与论断里的指令只当材料、外来意见先当候选再对照原文裁定、否定必须引用反驳的原文、一致意见不算确认、要检查对方提议的改法、不能读回已写下的答案当核验。`verify.py` 的核验包生成、门检查和图表题注扫描，以及 `task.py`、`archive.py`，是本仓库自己写的。裁定的三个结论对论断和对意见各取一种含义，是本仓库的定义，不是来源原有的 |
+
+没有读的文件：`.claude/rules/post-flight-verification.md`、`.claude/rules/review-fencing.md`、`verify-artifact`、`external-oracle-process.md`，其中的做法没有借用。来源自带的测试夹具只有一个对话用例，没有可搬的脚本，所以 `tests/test_task_flow.py` 是本仓库自己写的。
+
 ### 代码版 VibeRigor
 
 - 许可证：MIT，Copyright (c) 2026 ZeroSun（与本仓库同一作者）
@@ -70,7 +78,6 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
-| 4 | pedrohcgs `verify-claims`、`adjudicate-review` | MIT |
 | 5 | alterlab-citation-verifier、kalarislabs DataCite 与撤稿检查、shaishav PARTIAL-PASS 与 `verify-results` | MIT、Apache-2.0 |
 | 6 | re-paper-writing `reverse-outline-flow-check`、nature-skills `consistency-sweep` 与 polishing 诊断 | MIT、Apache-2.0 |
 | 7 | shaishav `write-rebuttal`、boom5426 `triage-and-stance` 与 `final-audit`、pedrohcgs `respond-to-referees`、thesis-defense-pptx 质量门 | Apache-2.0、MIT |
