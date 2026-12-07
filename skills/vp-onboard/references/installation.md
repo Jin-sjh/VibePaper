@@ -19,10 +19,10 @@
 
 ## 2. 安装命令
 
-用户通常已经执行过这一步。缺 Skill 时让用户在目标项目根执行，`--agent` 填目标 Agent（如 `claude-code`、`codex`，可以填多个）。完整命令如下（仓库为 `Jin-sjh/vibe-paper`）：
+用户通常已经执行过这一步。缺 Skill 时让用户在目标项目根执行，`--agent` 填目标 Agent（如 `claude-code`、`codex`，可以填多个）。完整命令如下（仓库为 `Jin-sjh/VibePaper`）：
 
 ```sh
-npx --yes skills add Jin-sjh/vibe-paper --skill "*" --agent <目标Agent> --copy -y
+npx --yes skills add Jin-sjh/VibePaper --skill "*" --agent <目标Agent> --copy -y
 ```
 
 Skills CLI 第一次使用前先运行 `npx --yes skills add --help`，以实际输出为准；与本文不符时按实际输出执行，并在执行记录里写明差异。

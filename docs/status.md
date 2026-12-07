@@ -4,8 +4,9 @@
 
 ## 已验证
 
-- **安装命令（Claude Code）**：2026-12-07 在一个空的临时 Git 项目里执行 `npx --yes skills add Jin-sjh/vibe-paper --skill "*" --agent claude-code --copy -y`。27 个 Skill、90 个文件（含 `scripts/`、`assets/`、`references/` 子目录）全部复制，内容与仓库一致（比对时忽略换行符）；从安装位置运行 `detect_env.py` 和 `version.py` 正常。测的是提交 `fb5bb05`。
+- **安装命令（Claude Code）**：2026-12-07 在一个空的临时 Git 项目里执行 `npx --yes skills add Jin-sjh/VibePaper --skill "*" --agent claude-code --copy -y`。27 个 Skill、90 个文件（含 `scripts/`、`assets/`、`references/` 子目录）全部复制，内容与仓库一致（比对时忽略换行符）；从安装位置运行 `detect_env.py` 和 `version.py` 正常。测的是提交 `fb5bb05`；当时仓库名还是 `vibe-paper`，经 GitHub 重定向安装，改名为 `VibePaper` 之后没有重测。
 - **自动化测试**：`python -m unittest discover -s tests` 共 176 个用例通过，`python tools/check.py` 通过。测试数据全部是合成的（合成 `.docx`、合成论断和引用记录），不含任何真实论文。
+- **CI**：`.github/workflows/check.yml` 在提交 `5636f3b` 上的第一次运行通过（ubuntu、Python 3.12，自检加全部单元测试）；具体用例数和耗时需登录 GitHub 才能看日志，没有核对。
 - **引用核验的联网查证**：只抽测过几条真实引用，其余用合成数据测。
 
 ## 部分验证
@@ -19,7 +20,6 @@
 - **Codex**：安装命令和会话里的实际运行都没有试过。
 - **真实 Agent 会话里的 Skill 加载**：没有在真实会话里逐个检查 27 个 Skill 是否都能加载。
 - **升级路径**：没有完整试跑的记录。
-- **CI**：`.github/workflows/check.yml` 刚加上，还没有在 GitHub 上运行过；测试在 Windows 上通过，Linux 上没有跑过。
 
 ## 已知限制
 

@@ -4,9 +4,9 @@
 
 **让 AI 助手按阶段、带证据、经你确认地帮你把论文写完**
 
-[![check](https://github.com/Jin-sjh/vibe-paper/actions/workflows/check.yml/badge.svg)](https://github.com/Jin-sjh/vibe-paper/actions/workflows/check.yml)
-[![license](https://img.shields.io/github/license/Jin-sjh/vibe-paper)](LICENSE)
-[![version](https://img.shields.io/github/v/tag/Jin-sjh/vibe-paper?label=version)](skills/vp-onboard/references/upgrade-notes.md)
+[![check](https://github.com/Jin-sjh/VibePaper/actions/workflows/check.yml/badge.svg)](https://github.com/Jin-sjh/VibePaper/actions/workflows/check.yml)
+[![license](https://img.shields.io/github/license/Jin-sjh/VibePaper)](LICENSE)
+[![version](https://img.shields.io/github/v/tag/Jin-sjh/VibePaper?label=version)](skills/vp-onboard/references/upgrade-notes.md)
 
 [核心亮点](#核心亮点) · [流程总览](#流程总览) · [快速开始](#快速开始) · [使用指南](#使用指南) · [学校规则与三层落位](#学校规则与三层落位) · [Skill 一览](#skill-一览) · [工作原理](#工作原理) · [项目状态](#项目状态)
 
@@ -199,7 +199,7 @@ VibeRigor-Paper 是一组 Agent Skill。接入时调用一次入口；接入之�
 在**你的论文项目根目录**安装本仓库的全部 Skill。本流程主要按 Claude Code 设计和使用：
 
 ```sh
-npx --yes skills add Jin-sjh/vibe-paper --skill "*" --agent claude-code --copy -y
+npx --yes skills add Jin-sjh/VibePaper --skill "*" --agent claude-code --copy -y
 ```
 
 用 Codex 的话把 `claude-code` 换成 `codex`：Skill 能装，入口文件写 `AGENTS.md`，但 Codex 这条路径还没有实测过。命令会把所有 `vp-` Skill 复制到项目的技能目录（Claude Code 是 `.claude/skills/`，Codex 是 `.agents/skills/`），并在项目根生成 `skills-lock.json`。第一次用 Skills CLI 时可以先运行 `npx --yes skills add --help` 确认参数。
@@ -358,9 +358,9 @@ Agent 会一次问你一个问题：项目路径和你用的 Agent；只写论�
 
 项目处于早期，**真实论文上尚未使用过**。
 
-- **已验证**：Claude Code 的安装命令实测通过（27 个 Skill、90 个文件全部复制）；176 个自动化测试和自检通过，测试数据全部是合成的。
+- **已验证**：Claude Code 的安装命令实测通过（27 个 Skill、90 个文件全部复制）；GitHub Actions 自检通过；176 个自动化测试和自检通过，测试数据全部是合成的。
 - **部分验证**：LaTeX 安全编译包装只测了拒绝和降级路径，没有真正编译过；接入流程只在合成项目上走通。
-- **尚未验证**：用户自己的 Word 论文端到端；Codex 里的运行；真实会话里逐个加载 Skill；升级路径的完整试跑；GitHub 上的 CI。
+- **尚未验证**：用户自己的 Word 论文端到端；Codex 里的运行；真实会话里逐个加载 Skill；升级路径的完整试跑。
 
 已知没做的：Word 写回（有意不做）、数字核对脚本（终检里是人工记录）。逐项的实测记录和已知限制见 [项目状态](docs/status.md)。
 
