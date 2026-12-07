@@ -39,7 +39,7 @@ python <vp-propose 目录>/scripts/task.py confirm <任务名> 1 --by user
 
 ## 阶段 2：方案 → `design.md`
 
-写论证结构、章节落点、受影响的其他部分、回归范围。多个可行方向时用 `vp-brainstorming`，有分叉就把候选、判据、结论追加到 `.vp/artifacts/project/decisions.md`（`vp-alternatives` 建好之前由主执行者直接做）。论断或范围变了，回到阶段 1 重定级。
+写论证结构、章节落点、受影响的其他部分、回归范围。多个可行方向时用 `vp-brainstorming`，一句话能选定的分叉，把候选、判据、结论追加到 `.vp/artifacts/project/decisions.md`；要写出来才分得出高下的分叉，用 `vp-alternatives`。论断或范围变了，回到阶段 1 重定级。
 
 用户确认后 `confirm <任务名> 2 --by user`。
 

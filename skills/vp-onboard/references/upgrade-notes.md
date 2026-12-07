@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.8.0
+
+- **变化**：第 8 批：新增 `vp-alternatives`（`alternatives.py`：分叉与取舍。判据先于版本、各版隔离存放并写明承诺、逐项比较且必须有“判断不了”、用户决定、合并后回归、归档写入 `decisions.md`）。新增状态文件 `.vp/state/forks.json`。`vp-assemble` 的最终门增加“分叉都已结案”一行。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认 `vp-alternatives` 已装；`.vp/workflow/engine.md` 重新项目化，该行改为可用；此前手工写进 `decisions.md` 的取舍不用改。
+- **进行中的任务**：无
+
 ## 0.7.0
 
 - **变化**：第 7 批（意见回应、提交、答辩、收尾）：新增 `vp-respond`（`respond.py`：响应文档与分诊表一致、改动文字确实在修订稿里）、`vp-submit`（`submit.py`：行政节点记录与盲审版残留检查）、`vp-defense`（`defense.py`：讲稿计时、问答预案、幻灯片图表来源）、`vp-assemble`（`assemble.py`：最终完整性门，汇总论断、任务、引用、AI 记录、问题清单、行政节点和人工核验记录）。新增状态文件 `.vp/state/milestones.json`、`.vp/state/assemble.json`。

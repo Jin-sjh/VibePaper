@@ -120,6 +120,9 @@ def gate_lines(root):
     # 6 milestones
     code, text = run("vp-submit/scripts/submit.py", "gate", root=root)
     add(code == 0, "every administrative milestone is done (with evidence) or blocked (with reason and owner)" if code == 0 else f"milestones: {last_line(text, 4) or 'failed'}")
+    # 6b forks
+    code, text = run("vp-alternatives/scripts/alternatives.py", "gate", root=root)
+    add(code == 0, "every fork is decided, merged, regressed and archived (or none was opened)" if code == 0 else f"forks: {last_line(text, 4) or 'failed'}")
     # 7 manual checks and disclosure
     state = load_state(root)
     for name, what in MANUAL.items():

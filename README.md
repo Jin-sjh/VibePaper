@@ -18,6 +18,7 @@
 | 5 | 引用核验与 AI 记录：`vp-citation-check`（含 `citations.py`）、`vp-ai-ledger`（含 `ledger.py`）；数字核对仍是人工 | 已完成（v0.5.0，联网查证只抽测过几条，其余用合成数据测） |
 | 6 | 小问题与结构重组：`vp-fix`（含 `fixcheck.py`）、`vp-restructure`（含 `restructure.py`）、`vp-issue-capture`（含 `issues.py`） | 已完成（v0.6.0，只用合成数据测过） |
 | 7 | 意见回应、提交、答辩、收尾：`vp-respond`（`respond.py`）、`vp-submit`（`submit.py`）、`vp-defense`（`defense.py`）、`vp-assemble`（`assemble.py`，最终完整性门） | 已完成（v0.7.0，只用合成数据测过） |
+| 8 | 分叉与取舍：`vp-alternatives`（`alternatives.py`） | 已完成（v0.8.0，只用合成数据测过） |
 | 7–9 | 意见回应与交付、分叉与取舍、LaTeX | 未开始 |
 
 ## 自检与测试
