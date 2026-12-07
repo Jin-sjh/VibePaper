@@ -42,6 +42,18 @@
 
 没有读的文件：`.claude/rules/post-flight-verification.md`、`.claude/rules/review-fencing.md`、`verify-artifact`、`external-oracle-process.md`，其中的做法没有借用。来源自带的测试夹具只有一个对话用例，没有可搬的脚本，所以 `tests/test_task_flow.py` 是本仓库自己写的。
 
+### 第 5 批读过并借鉴做法的项目（未复制代码）
+
+三个来源在 2026-12-07 于下列固定提交上读过。`citations.py` 和 `ledger.py` 是本仓库自己写的（Python 标准库），没有复制它们的脚本；这里登记借鉴了什么。Apache-2.0 的来源因为没有搬进任何文字或代码，不产生变更说明义务。
+
+| 项目 | 固定提交 | 许可证 | 读过的文件 | 借鉴的做法 | 落在哪里 |
+|---|---|---|---|---|---|
+| AlterLab-IEU/AlterLab-Academic-Skills（Copyright (c) 2026 AlterLab Creative Technologies Laboratory） | `84fc2821a45baa71c2f4f3507c794846cf4d85a8` | MIT | `skills/core/alterlab-citation-verifier/SKILL.md`；`scripts/verify_citations.py` 只看了开头，没有通读，`claim_faithfulness.py` 没读 | 判定类别 PAC、IH、PH、ID_INVALID、NOT_FOUND、unverified 的含义；“索引里查不到不等于伪造，TF 只能由人工检索后下结论”；撤稿状态分 flagged、not_flagged、unknown 三种，unknown 不当作未撤稿；用核验脚本而不是凭记忆；题名相似度阈值 0.70、没有副标题的记录算相符 | `skills/vp-citation-check/`（`citations.py` 的 `classify`、`references/status-guide.md`） |
+| KalarisLabs/research-agent-skills（Copyright (c) 2026 Kalaris Labs） | `28c7166961126d29363471e29d3bec9008997724` | MIT | `skills/citation-verification/SKILL.md`；`scripts/verify_citations.py` 只看了与 DataCite、撤稿相关的函数名和注释 | 数据集和软件 DOI 回落到 DataCite；撤稿类型取 retraction、withdrawal、removal，关注声明单独标；“标识符能解析不等于对，要题名、第一作者、年份都对上”；不替用户悄悄保留查不到的条目 | 同上 |
+| shaishavmaisuria/research-paper-lifecycle-skills（Apache-2.0） | `cf30d6452cc6fd0570dd760eb65696f4a3485398` | Apache-2.0 | `skills/verify-citations/SKILL.md`，`references/triage-guide.md` 前 60 行；`skills/verify-results/SKILL.md` | 索引连不上时报告 PARTIAL 而不是干净通过；“解析成功只说明指向某条真实记录”；修复只从权威记录取、不从记忆取；不悄悄删、不用相似文献顶替；查不到时让用户选保留、改正、删除 | 同上；`verify-results` 的数字核对做法本批没有用 |
+
+不是来源原有的、本仓库增加的：人工确认状态 `human-confirmed` 及其证据文件比对、年份差 1 年算相符、正文标记对账、`ledger.py` 的全部内容（AI 使用记录没有借用任何来源）。
+
 ### 代码版 VibeRigor
 
 - 许可证：MIT，Copyright (c) 2026 ZeroSun（与本仓库同一作者）
@@ -78,7 +90,7 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 
 | 批次 | 来源 | 许可证（调研时所见，开工前复核） |
 |---|---|---|
-| 5 | alterlab-citation-verifier、kalarislabs DataCite 与撤稿检查、shaishav PARTIAL-PASS 与 `verify-results` | MIT、Apache-2.0 |
+| 5（数字核对部分） | shaishav `verify-results`（只读了 SKILL.md，脚本没读，数字核对尚未建） | Apache-2.0 |
 | 6 | re-paper-writing `reverse-outline-flow-check`、nature-skills `consistency-sweep` 与 polishing 诊断 | MIT、Apache-2.0 |
 | 7 | shaishav `write-rebuttal`、boom5426 `triage-and-stance` 与 `final-audit`、pedrohcgs `respond-to-referees`、thesis-defense-pptx 质量门 | Apache-2.0、MIT |
 
