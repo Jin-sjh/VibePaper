@@ -161,6 +161,18 @@
 6. 合并与归档：选中版合回主稿，其余归档并写入 `decisions.md`（问题、候选、判据、结果、理由）。
 7. 回归：全文一致性。
 
+### 7.6 版本管理（发版式）【你定】
+
+论文改稿要能回到旧版，但不为每次修改建一个版本。借软件发版的做法：
+
+- **change**：每个归档的任务（含修订任务和小问题通道的修复）自动记为当前版本下的一条 change，只存元数据：改了什么、关联的论断、哪些引用须重核。归档时已有这些信息，不新增机制。
+- **version**：只在两种情况下推：改动累积到较大，或用户主动提出。推版本时才做快照，把 `.docx`（或 LaTeX 源）和 `.vp/` 状态一起存下，记哈希、时间、说明。版本名由用户给，如 v2“导师第一轮意见后”、v3“送审版”，不用语义化版本号。
+- **未发布部分**：当前版本之后的 change 视为未发布，相当于 Unreleased。
+- **提醒，不自动推**：满足下列任一条件时，Skill 说一句“改动已经比较大，要不要推一个版本”，用户确认才推：做过结构重组（`vp-restructure`）；累计 L3 及以上任务达到阈值（阈值由施工者定，可在规则里调）；即将进入提交、送审或答辩（`vp-submit`、`vp-respond`、`vp-defense`）之前。用户也可以完全不理会提醒，只在自己要求时推。
+- **恢复**：恢复到某个版本时，文稿和 `.vp/` 状态一起退回；先列出“将丢弃的改动”（该版本之后的全部 change），确认后再动手；退回后，该版本之后改动过的论断和引用一律标为待重新核验，使 §7.4 的硬门不会因状态与文稿不一致而误放行。恢复前自动为当前状态存一份未命名的安全快照，防止误操作。
+- **对比**：按论断级别对比（新增、改动、删除了哪些论断，证据有何变化），附章节级文本摘要；不做逐字符的 `.docx` 对比。
+- **不做**：分支、合并、多人协作。需要时用用户自己的 git 或网盘；与 §7.5 的并行试写互不冲突，试写版本是一次取舍内的临时副本，不是发版。
+
 ## 8. 论断与证据模型
 
 采用 claude-scholar 的 `research-contract.md`（MIT）作为数据模型，替换原先自拟的贡献点清单结构：研究问题卡、证据记录（ID、来源类型、论断强度：推测 / 观察 / 支持 / 强）、论断候选（允许措辞与禁用的更强措辞）、来源可信度（仅摘要不能支撑论断）、五点晋升门（候选 → 正式论断）。已有内容起点的诊断使用 re-paper-writing 的 `claim-evidence-map`（MIT）的状态标签。数字核对借 shaishav 的 `verify-results`（Apache-2.0）：从正文抽取论断清单，经人确认后与作者运行产出的指标文件在容差内比对，报 MATCH、MISMATCH、MISSING，不猜测未匹配项，并声明“一致不等于复现”。
@@ -208,14 +220,14 @@
 
 ## 12. Skill 清单
 
-前缀 `vp-`。23 个新 Skill，并沿用 brainstorming、grilling、spec-explore、doubt-driven、verification-before-completion、context-engineering、writing-for-agents。删除代码类 Skill（前端、性能、安全、CI、可观测、接口设计、可访问性、TDD、代码架构）。
+前缀 `vp-`。24 个新 Skill，并沿用 brainstorming、grilling、spec-explore、doubt-driven、verification-before-completion、context-engineering、writing-for-agents。删除代码类 Skill（前端、性能、安全、CI、可观测、接口设计、可访问性、TDD、代码架构）。
 
 | 组 | Skill |
 |---|---|
 | 骨架 | `vp-onboard`、`vp-workflow-setup`、`vp-rule-intake` |
 | 前置 | `vp-scope`、`vp-literature`、`vp-study-design`、`vp-inventory`、`vp-claims` |
 | 任务流程 | `vp-propose`、`vp-verify`、`vp-archive`、`vp-respond`、`vp-submit`、`vp-defense`、`vp-assemble` |
-| 贯穿机制 | `vp-fix`、`vp-restructure`、`vp-alternatives`、`vp-citation-check`、`vp-ai-ledger`、`vp-issue-capture` |
+| 贯穿机制 | `vp-fix`、`vp-restructure`、`vp-alternatives`、`vp-version`、`vp-citation-check`、`vp-ai-ledger`、`vp-issue-capture` |
 | 载体 | `vp-medium-latex`、`vp-medium-word` |
 
 ⚑ 第一版范围：学位论文线需要的都做，包括 `vp-respond`（盲审、导师、答辩委员会意见）、`vp-submit`（学位论文行政节点）和 `vp-defense`；`vp-defense` 里没有现成来源的讲稿、计时、问答预案放在该批的后段。表中较薄的 Skill（如 `vp-scope`、`vp-assemble`）是否合并为其他 Skill 的 references，由施工者按内容多少决定，总数是上限。
@@ -250,7 +262,7 @@
 5. 引用核验与 AI 记录。
 6. 小问题与结构重组。
 7. 意见回应与交付（含答辩）。
-8. 分叉与取舍。
+8. 分叉与取舍；版本管理（§7.6）与它同批或紧随其后。
 9. LaTeX 载体适配。
 
 ⚑ 第一版完成的标准：用户自己的硕士论文（Word）能用第 1–7 批走完端到端；第 8、9 批属于第一版的后续。Word 审计脚本依赖 Windows 加 Word，用户环境满足，第一批起就按此测试。测试用的 `.docx` 样本用合成文件，不提交用户的真实论文。
