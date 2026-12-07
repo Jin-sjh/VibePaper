@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.9.0
+
+- **变化**：第 9 批：新增 `vp-medium-latex`（`latex_inspect.py`：只读的大纲、标签与引用对账、风险项、文本镜像、基线与标题漂移、带哈希核对的备份，以及不开 shell-escape、拒绝项目外包含、只写 `.vp/build/` 的编译包装；没有编译器时退出码 2 表示降级）。至此 Word 与 LaTeX 两种载体都可用。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重新运行安装核对，确认 `vp-medium-latex` 已装；`.vp/workflow/engine.md` 重新项目化，该行改为可用；LaTeX 论文项目接入时按 `vp-medium-latex` 做一次 `backup` 和 `snapshot`。
+- **进行中的任务**：无
+
 ## 0.8.0
 
 - **变化**：第 8 批：新增 `vp-alternatives`（`alternatives.py`：分叉与取舍。判据先于版本、各版隔离存放并写明承诺、逐项比较且必须有“判断不了”、用户决定、合并后回归、归档写入 `decisions.md`）。新增状态文件 `.vp/state/forks.json`。`vp-assemble` 的最终门增加“分叉都已结案”一行。

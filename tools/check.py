@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 # Written in this repo; every other skill must have a row in UPSTREAM.md.
-OWN = {"vp-onboard", "vp-workflow-setup", "vp-rule-intake", "vp-medium-word", "vp-scope", "vp-literature", "vp-claims", "vp-study-design", "vp-inventory", "vp-propose", "vp-verify", "vp-archive", "vp-citation-check", "vp-ai-ledger", "vp-fix", "vp-restructure", "vp-issue-capture", "vp-respond", "vp-submit", "vp-defense", "vp-assemble", "vp-alternatives"}
+OWN = {"vp-onboard", "vp-workflow-setup", "vp-rule-intake", "vp-medium-word", "vp-scope", "vp-literature", "vp-claims", "vp-study-design", "vp-inventory", "vp-propose", "vp-verify", "vp-archive", "vp-citation-check", "vp-ai-ledger", "vp-fix", "vp-restructure", "vp-issue-capture", "vp-respond", "vp-submit", "vp-defense", "vp-assemble", "vp-alternatives", "vp-medium-latex"}
 # Wording that only works on one agent, or leaks the code edition's paths into the paper edition.
 BANNED = [
     (re.compile(r"\bSkill tool\b"), 'agent-specific wording "Skill tool"'),

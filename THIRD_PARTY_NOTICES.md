@@ -109,6 +109,15 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 
 `vp-alternatives` 的流程来自设计文档第 7.5 节，脚本和 Skill 全部是自己写的，没有读也没有复制任何外部来源的文字或代码。
 
+## 第 9 批：只借思路（未复制文字或代码）
+
+| 来源 | 许可证 | 状态 | 借了什么 | 落点 |
+|---|---|---|---|---|
+| bahayonghang/academic-writing-skills `latex-thesis-zh` | PolyForm Noncommercial | 没有克隆，没有读 | 设计文档里描述的编译包装规则：不自动开 shell-escape、拒绝项目外 include | `skills/vp-medium-latex/scripts/latex_inspect.py` 的 `compile`（自己写） |
+| ChineseResearchLaTeX | 仓库根目录缺 LICENSE | 没有克隆，没有读 | “只写内容层、源只读”的原则 | `skills/vp-medium-latex/SKILL.md`（自己写） |
+
+两个来源都没有固定提交，因为没有读它们的文件；上面的“借了什么”只是设计文档里的一句话描述，脚本和 Skill 全部是自己写的。
+
 ## 后续批次预定复用（尚未复制）
 
 下列来源在对应批次开工前，必须先在固定提交上重读并补记提交哈希，才能搬文字或脚本：
