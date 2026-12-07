@@ -1,0 +1,45 @@
+# 项目状态
+
+这里记录 VibeRigor-Paper 各部分实测到了什么程度，哪些还没有验证。摘要见 [README](../README.md#项目状态)。
+
+## 已验证
+
+- **安装命令（Claude Code）**：2026-12-07 在一个空的临时 Git 项目里执行 `npx --yes skills add Jin-sjh/vibe-paper --skill "*" --agent claude-code --copy -y`。27 个 Skill、90 个文件（含 `scripts/`、`assets/`、`references/` 子目录）全部复制，内容与仓库一致（比对时忽略换行符）；从安装位置运行 `detect_env.py` 和 `version.py` 正常。测的是提交 `fb5bb05`。
+- **自动化测试**：`python -m unittest discover -s tests` 共 176 个用例通过，`python tools/check.py` 通过。测试数据全部是合成的（合成 `.docx`、合成论断和引用记录），不含任何真实论文。
+- **引用核验的联网查证**：只抽测过几条真实引用，其余用合成数据测。
+
+## 部分验证
+
+- **LaTeX 安全编译包装**：测试机器上没有 TeX，只测了拒绝（项目外包含、shell-escape）和降级（退出码 2）路径，没有真正编译过。
+- **接入流程**：用合成项目让一个新的子 agent 从头走过一次接入，走通；没有在你的真实论文项目里接入过。
+
+## 尚未验证
+
+- **真实论文**：没有在真实的硕士论文上端到端跑过。设计文档定义的"第一版完成"标准是用户自己的 Word 论文走完第 1–7 批，这一条还没有达成。
+- **Codex**：安装命令和会话里的实际运行都没有试过。
+- **真实 Agent 会话里的 Skill 加载**：没有在真实会话里逐个检查 27 个 Skill 是否都能加载。
+- **升级路径**：没有完整试跑的记录。
+- **CI**：`.github/workflows/check.yml` 刚加上，还没有在 GitHub 上运行过；测试在 Windows 上通过，Linux 上没有跑过。
+
+## 已知限制
+
+- **不写回 Word**：有意不做，所有对 `.docx` 的修改由用户在 Word 里完成。
+- **数字核对没有脚本**：终检里的"正文数字可追溯到验证记录"是人工记录。
+- **版本对比对 `.docx` 只比较标题层面**，不做逐字符比对；快照只存磁盘上已保存的文件。
+- **引用核验**：在索引里查不到不等于伪造，只能转为人工确认；`--by user` 是否真是用户的话，脚本无法判断。
+- **脚本只挡明显的疏漏**：证据是否真实、论断是否站得住，仍要用户自己判断。
+
+## 批次
+
+| 批次 | 内容 | 版本 |
+|---|---|---|
+| 1 | 骨架：`vp-onboard`、`vp-workflow-setup`、`vp-rule-intake`，通用的 `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion` | v0.1.0 |
+| 2 | Word 载体：`vp-medium-word`（只读检查、基线与标题漂移、格式核对） | v0.2.0 |
+| 3 | 前置阶段：`vp-scope`、`vp-literature`、`vp-claims`、`vp-study-design`、`vp-inventory` | v0.3.0 |
+| 4 | 任务流程核心：`vp-propose`、`vp-verify`、`vp-archive` | v0.4.0 |
+| 5 | 引用核验与 AI 记录：`vp-citation-check`、`vp-ai-ledger` | v0.5.0 |
+| 6 | 小问题与结构重组：`vp-fix`、`vp-restructure`、`vp-issue-capture` | v0.6.0 |
+| 7 | 意见回应、提交、答辩、收尾：`vp-respond`、`vp-submit`、`vp-defense`、`vp-assemble` | v0.7.0 |
+| 8 | 分叉与取舍：`vp-alternatives` | v0.8.0 |
+| 9 | LaTeX 载体：`vp-medium-latex` | v0.9.0 |
+| 10 | 版本管理：`vp-version` | v0.10.0 |
