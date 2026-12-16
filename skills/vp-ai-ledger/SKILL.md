@@ -16,6 +16,7 @@ python <vp-ai-ledger 目录>/scripts/ledger.py add --task <任务名> --kind rew
 - `kind`：`drafting` 撰写、`rewrite` 改写、`language` 语言润色、`translation` 翻译、`structure` 结构调整、`summary` 文献或材料摘要、`analysis` 数据分析或代码、`figure` 图表、`other`。
 - `where` 写到段或节；整章都动写“第 N 章（全章）”。
 - `touches` 必须明确：`numbers`、`citations`、`claims` 里的几项，或 `none`。**没动就写 none，不留空。** 判断不准时按动了写。
+- 小问题流程（`vp-fix`）和结构重组没有任务目录：省略 `--task`，脚本记为“小问题”。
 - 一个任务里没有用 AI 改文本：`add --none --task <任务名>`，让门禁知道不是漏记。
 - 触及数字、引用、论断的条目，改完要用户审阅，审阅后：`review <ID> --by user`。只在用户确实看过那处改动之后才运行。
 

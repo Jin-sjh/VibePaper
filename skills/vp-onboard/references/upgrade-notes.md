@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.11.0
+
+- **变化**：三项规则澄清。Engine 增加“前置阶段还没做完时”一节（只读和 L0、L1 直接做，L2 及以上先补备份和基线）；“触及论断”界定为改论断的文字、改强度或改证据本身，把抄错的数字改回与已登记证据一致不算；`ledger.py add` 和 `issues.py add` 的 `--task` 改为可选，省略时记为“小问题”。`vp-fix` 补了“既改数字又润色分两步”和“润色前先看禁用措辞”两条。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重装全部 Skill 目录；`.vp/workflow/engine.md` 和 `.vp/workflow/paper-flow.md` 重新项目化。
+- **进行中的任务**：无影响。
+
 ## 0.10.2
 
 - **变化**：修复在一篇带预埋缺陷的 LaTeX 测试论文上试跑发现的问题。`version.py cut` 对 LaTeX 主文件自动存下它引入的章节和 `.bib`（此前只存主文件），`diff` 同时比对这些文件；`citations.py` 比对作者时把 BibTeX 重音写法和 Unicode 变音符都折成普通字母，`reconcile` 认 LaTeX 镜像里的 `[引:键]`，文件里没有任何标记时报错而不是通过；全部脚本输出统一为 UTF-8（中文 Windows 控制台默认 GBK）；`restructure.py headings` 能读标题后同行带 `\label` 的 LaTeX；`claims.py render` 接受字符串形式的 `where_in_paper`。文字：`vp-verification-before-completion` 更正了“`sweep` 查数字和术语”的错误说法并补了两行；`vp-grilling` 增加“只有用户知道的事实”一类并改正示例；`vp-inventory`、`vp-restructure`、`vp-verify`、`vp-citation-check` 补上 LaTeX 载体的对应做法；`vp-brainstorming` 与 `vp-restructure` 的分工写明。

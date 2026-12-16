@@ -244,6 +244,13 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("WARN", r.stdout)
 
+    def test_task_is_optional_and_recorded_as_small_fix(self):
+        r = self.sh("add", "--kind", "language", "--where", "摘要", "--tool", "x", "--what", "润色", "--touches", "none")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        data = json.loads((self.cwd / ".vp" / "state" / "ai-ledger.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["entries"][-1]["task"], "小问题")
+        self.assertNotEqual(self.sh("add", "--none").returncode, 0)
+
     def test_every_started_task_needs_an_entry(self):
         tdir = self.cwd / ".vp" / "tasks" / "ch3"
         tdir.mkdir(parents=True)

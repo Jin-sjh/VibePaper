@@ -39,6 +39,11 @@ class IssueTests(Base):
     def add(self, task="ch3"):
         return self.sh(ISSUES, "add", "--task", task, "--where", "第5章", "--kind", "judgment", "--summary", "表对不上")
 
+    def test_task_is_optional(self):
+        r = self.sh(ISSUES, "add", "--where", "第5章", "--kind", "judgment", "--summary", "表对不上")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("小问题", (self.cwd / ".vp" / "issues.md").read_text(encoding="utf-8"))
+
     def test_add_renders_md_and_numbers_ids(self):
         self.assertEqual(self.add().returncode, 0)
         self.add()

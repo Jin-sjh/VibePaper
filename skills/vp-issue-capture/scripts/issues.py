@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Out-of-scope issue list: .vp/state/issues.json, rendered to .vp/issues.md
 
-  issues.py add --task T --where WHERE --kind KIND --summary TEXT [--evidence TEXT]
+  issues.py add [--task T] --where WHERE --kind KIND --summary TEXT [--evidence TEXT]
   issues.py list [--open] [--task T]
   issues.py decide ID --as handled|deferred|dropped --by user [--note TEXT] [--handled-in TASK]
   issues.py gate [--task T]        fail while any issue (of that task) has no decision from the user
@@ -59,7 +59,7 @@ def main(argv=None):
     p.add_argument("--root", default=".")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("add")
-    s.add_argument("--task", required=True); s.add_argument("--where", required=True); s.add_argument("--kind", required=True)
+    s.add_argument("--task", default="小问题"); s.add_argument("--where", required=True); s.add_argument("--kind", required=True)
     s.add_argument("--summary", required=True); s.add_argument("--evidence", default="")
     s = sub.add_parser("list"); s.add_argument("--open", action="store_true"); s.add_argument("--task")
     s = sub.add_parser("decide"); s.add_argument("id"); s.add_argument("--as", dest="decision", required=True); s.add_argument("--by")

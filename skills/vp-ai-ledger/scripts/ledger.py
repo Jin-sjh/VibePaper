@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AI use ledger: .vp/state/ai-ledger.json
 
-  ledger.py add --task T --kind K --where "第 3 章 3.2 节" --tool NAME --what TEXT --touches numbers,citations,claims|none
+  ledger.py add [--task T] --kind K --where "第 3 章 3.2 节" --tool NAME --what TEXT --touches numbers,citations,claims|none
   ledger.py add --none --task T [--note TEXT]    record that no AI touched the text in this task
   ledger.py review ID --by user                   record that the user reviewed one entry
   ledger.py validate                              structure check
@@ -63,6 +63,9 @@ def validate(data):
         elif "none" in touches and len(touches) > 1:
             problems.append(f"{eid}: touches cannot combine none with others")
     return problems
+
+
+SMALL_FIX = "小问题"  # entries recorded without --task: fixes done in the small-fix flow
 
 
 def started_tasks(root):
@@ -139,7 +142,7 @@ def main(argv=None):
     p.add_argument("--root", default=".")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("add")
-    s.add_argument("--task", required=True); s.add_argument("--none", action="store_true"); s.add_argument("--note", default="")
+    s.add_argument("--task", default=""); s.add_argument("--none", action="store_true"); s.add_argument("--note", default="")
     s.add_argument("--kind"); s.add_argument("--where"); s.add_argument("--tool"); s.add_argument("--what"); s.add_argument("--touches")
     s = sub.add_parser("review"); s.add_argument("id"); s.add_argument("--by")
     sub.add_parser("validate")
@@ -152,6 +155,10 @@ def main(argv=None):
 
     if a.cmd == "add":
         eid = "AI-%03d" % (max([int(re.sub(r"\D", "", e["id"]) or 0) for e in entries] + [0]) + 1)
+        if a.none and not a.task:
+            print("error: --none says no AI touched the text of a task: name the task with --task", file=sys.stderr)
+            return 2
+        a.task = a.task or SMALL_FIX  # a small fix (vp-fix) has no task directory
         if a.none:
             entry = {"id": eid, "none": True, "task": a.task, "date": str(date.today()), "note": a.note}
         else:
