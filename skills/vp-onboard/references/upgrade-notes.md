@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.10.2
+
+- **变化**：修复在一篇带预埋缺陷的 LaTeX 测试论文上试跑发现的问题。`version.py cut` 对 LaTeX 主文件自动存下它引入的章节和 `.bib`（此前只存主文件），`diff` 同时比对这些文件；`citations.py` 比对作者时把 BibTeX 重音写法和 Unicode 变音符都折成普通字母，`reconcile` 认 LaTeX 镜像里的 `[引:键]`，文件里没有任何标记时报错而不是通过；全部脚本输出统一为 UTF-8（中文 Windows 控制台默认 GBK）；`restructure.py headings` 能读标题后同行带 `\label` 的 LaTeX；`claims.py render` 接受字符串形式的 `where_in_paper`。文字：`vp-verification-before-completion` 更正了“`sweep` 查数字和术语”的错误说法并补了两行；`vp-grilling` 增加“只有用户知道的事实”一类并改正示例；`vp-inventory`、`vp-restructure`、`vp-verify`、`vp-citation-check` 补上 LaTeX 载体的对应做法；`vp-brainstorming` 与 `vp-restructure` 的分工写明。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重装全部 Skill 目录；受管文件不动。**LaTeX 多文件项目在 0.10.2 之前推的版本只含主文件，恢复不回章节内容：升级后重新 `version.py cut` 一次作为可用的基线。**
+- **进行中的任务**：无影响。
+
 ## 0.10.1
 
 - **变化**：`vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion` 由原样收录的上游英文版本改为按论文流程自己重写的中文版本，目录名和在 Engine 里的能力不变。`vp-brainstorming` 的冷读检查提示并入正文，删除 `builder-check-prompt.md`；删除 `vp-grilling/agents/openai.yaml`。三份沿用他人结构的参考文件（`vp-rule-intake` 的 `conflict-priority.md`、`vp-claims` 的 `claim-record.md`、`vp-medium-word` 的 `pandoc-loss.md`）改为自己组织和撰写，文件名、字段、取值和脚本行为都不变。

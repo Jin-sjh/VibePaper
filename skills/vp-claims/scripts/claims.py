@@ -41,6 +41,13 @@ def load(path):
         raise SystemExit(f"error: {path} is not valid JSON: {error}")
 
 
+def where(value):
+    """where_in_paper may be one string or a list of places."""
+    if isinstance(value, str):
+        return value.strip()
+    return "、".join(str(v) for v in (value or []))
+
+
 def rank(value):
     return STRENGTH.index(value) if value in STRENGTH else -1
 
@@ -204,7 +211,7 @@ def render(data):
     for c in data.get("claims", []):
         status = c["status"] + ("（已确认）" if c.get("confirmed_by") == "user" else "")
         row = [c["id"], c["text"], status, c["strength"], "、".join(c.get("evidence", [])) or "无",
-               c.get("allowed_wording") or "—", c.get("forbidden_wording") or "—", "、".join(c.get("where_in_paper", [])) or "—"]
+               c.get("allowed_wording") or "—", c.get("forbidden_wording") or "—", where(c.get("where_in_paper")) or "—"]
         out.append("| " + " | ".join(cell(v) for v in row) + " |")
     out += ["", "## 证据记录", "", "| ID | 来源 | 来源类型 | 强度 | 支持 | 反对 | 局限 |", "|---|---|---|---|---|---|---|"]
     for e in data.get("evidence", []):

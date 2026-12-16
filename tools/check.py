@@ -109,6 +109,11 @@ def main() -> int:
                 if pattern.search(text):
                     fail(file, message)
 
+    # 7. Every script prints UTF-8: on a Chinese Windows console the default is GBK and agents read mojibake.
+    for file in sorted(SKILLS.glob("*/scripts/*.py")):
+        if 'reconfigure(encoding="utf-8")' not in file.read_text(encoding="utf-8"):
+            fail(file, 'script does not set stdout to UTF-8 (sys.stdout.reconfigure(encoding="utf-8") in __main__)')
+
     # 6. Skills referenced by name in skill text must exist or be in the Engine table.
     for file in sorted(SKILLS.rglob("*.md")):
         text = without_fences(file.read_text(encoding="utf-8"))

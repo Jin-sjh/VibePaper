@@ -116,5 +116,11 @@ class ClaimsTests(unittest.TestCase):
         self.assertEqual(run(CLAIMS, "validate", str(path)).returncode, 1)
 
 
+    def test_where_in_paper_accepts_a_string_or_a_list(self):
+        self.assertEqual(self.mod.where("摘要；第 4.2 节"), "摘要；第 4.2 节")
+        self.assertEqual(self.mod.where(["摘要", "第 4.2 节"]), "摘要、第 4.2 节")
+        self.assertEqual(self.mod.where(None), "")
+
+
 if __name__ == "__main__":
     unittest.main()

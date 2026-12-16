@@ -270,6 +270,47 @@ def copy_tree(src, dst):
         shutil.copy2(src, dst)
 
 
+TEX_INCLUDE = re.compile(r"\\(?:input|include|subfile)\s*\{([^}]+)\}")
+TEX_BIB = re.compile(r"\\(?:bibliography|addbibresource)\s*(?:\[[^\]]*\])?\{([^}]+)\}")
+
+
+def tex_sources(root, draft):
+    """Files a LaTeX main file pulls in (\\input, \\include, \\subfile, .bib), project-relative, without the draft itself.
+
+    A thesis split into chapters is not saved by copying main.tex alone. Only files that exist
+    inside the project are returned; comments are ignored.
+    """
+    if not str(draft).lower().endswith(".tex"):
+        return []
+    root = Path(root).resolve()
+    base = (root / draft).parent
+    found, queue, seen = [], [root / draft], set()
+    while queue:
+        path = queue.pop()
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        text = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8", errors="replace"))
+        names = [(n.strip(), ".tex") for m in TEX_INCLUDE.finditer(text) for n in [m.group(1)]]
+        names += [(n.strip(), ".bib") for m in TEX_BIB.finditer(text) for n in m.group(1).split(",")]
+        for name, ext in names:
+            if not name:
+                continue
+            for cand in ([base / name] if Path(name).suffix else [base / (name + ext), base / name]):
+                cand = cand.resolve()
+                try:
+                    rel = cand.relative_to(root).as_posix()
+                except ValueError:
+                    continue
+                if cand.is_file():
+                    if rel not in found and rel != Path(draft).as_posix():
+                        found.append(rel)
+                    if cand.suffix.lower() == ".tex":
+                        queue.append(cand)
+                    break
+    return sorted(found)
+
+
 def take_snapshot(root, target, draft, include):
     """Copy the draft, the includes and .vp/state (except versions.json) into target. Returns the file hash record."""
     target = Path(target)
@@ -308,7 +349,12 @@ def cmd_cut(args):
     draft = main_file(args.root, args.file)
     vid = f"v{max([int(v['id'][1:]) for v in data['versions']], default=0) + 1}"
     open_changes = unreleased(data)
-    files = take_snapshot(args.root, versions_dir(args.root) / vid, draft, args.include or [])
+    include = list(args.include or [])
+    covered = [Path(i).as_posix().rstrip("/") for i in include]
+    sources = [r for r in tex_sources(args.root, draft) if not any(r == c or r.startswith(c + "/") for c in covered)]
+    files = take_snapshot(args.root, versions_dir(args.root) / vid, draft, include + sources)
+    if sources:
+        print(f"LaTeX: also snapshotted {len(sources)} file(s) that {draft} pulls in: {', '.join(sources)}")
     for c in open_changes:
         c["version"] = vid
     data["versions"].append({
@@ -406,6 +452,12 @@ def cmd_diff(args):
             print(f"headings: {json.dumps(hs, ensure_ascii=False)}")
         if a_file.is_file() and b_file.is_file():
             print("draft file: " + ("identical" if sha256(a_file) == sha256(b_file) else "differs"))
+    # The other snapshotted files (chapters, .bib, included files): the draft alone says little for a split thesis.
+    b_root = (versions_dir(args.root) / b["id"] / "files") if args.b else Path(args.root)
+    others = [rel for rel, digest in a["files"].items() if rel != a["draft"] and digest != "directory"]
+    if others:
+        changed = [rel for rel in others if not (b_root / rel).is_file() or sha256(b_root / rel) != a["files"][rel]]
+        print(f"other snapshotted files: {len(others) - len(changed)} identical, {len(changed)} differ or are gone" + (": " + ", ".join(changed) if changed else ""))
     if not args.b:
         later = {v["id"] for v in data["versions"] if int(v["id"][1:]) > int(a["id"][1:])}
         for c in data["changes"]:
@@ -561,4 +613,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # a Chinese Windows console is GBK; agents read UTF-8
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

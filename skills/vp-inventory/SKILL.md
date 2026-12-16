@@ -7,15 +7,15 @@ description: 论文已写了一部分时的前置阶段：内容盘点、现状�
 
 已有内容起点的前置阶段三步，每步产出一个文件，放在 `.vp/artifacts/project/`，每步结束输出阶段小结并等用户确认。**诊断只描述现状，不改论文。**
 
-论文主文件是 Word 时，读文件、样式、批注、字段都用 `vp-medium-word`（先装好它）；是 LaTeX 时本版本没有载体 Skill，由主执行者直接读 `.tex`，并在阶段小结里写明降级。
+论文主文件是 Word 时，读文件、样式、批注、字段都用 `vp-medium-word`（先装好它）；是 LaTeX 时用 `vp-medium-latex`。下文写的是 Word 的子命令，LaTeX 的对应子命令在括号里。
 
 ## 0. 备份
 
-第一件事。Word：用 `vp-medium-word` 的 `backup` 生成带校验的副本。之后任何改动都先有备份，不得经 pandoc 往返回写 Word。
+第一件事。Word：用 `vp-medium-word` 的 `backup` 生成带校验的副本（LaTeX：Git 提交，或 `vp-medium-latex` 的 `backup`）。之后任何改动都先有备份，不得经 pandoc 往返回写 Word。
 
 ## 1. 内容盘点 → `inventory.md`
 
-模板见 [盘点模板](assets/inventory-template.md)。Word 用 `outline`（章节、字数）、`fields`（图表、公式、引用类型、批注、修订）、`comments`（遗留批注）。记录：
+模板见 [盘点模板](assets/inventory-template.md)。Word 用 `outline`（章节、字数）、`fields`（图表、公式、引用类型、批注、修订）、`comments`（遗留批注）。LaTeX 用 `outline`、`labels`、`cites`、`audit`，图表数从 `mirror` 或源文件里数。记录：
 
 - 每个章节的标题、字数、状态（完整、草稿、缺失、存疑）。
 - 实验、数据、图表、引用列表，及各自状态。
@@ -40,7 +40,7 @@ description: 论文已写了一部分时的前置阶段：内容盘点、现状�
 
 Word：运行 `snapshot <docx> --out .vp/artifacts/project/baseline.json`，记录文件哈希和标题快照，再按 [基线模板](assets/baseline-template.md) 写 `baseline.md`：主文件路径、备份文件、时间、各章字数、引用数、图表数、通过和未通过的完整性检查项。
 
-门禁：备份存在且能打开；用户确认以它为基线。基线之后用 `vp-medium-word` 的 `diff-outline` 对账标题变化。
+门禁：备份存在且能打开；用户确认以它为基线。基线之后用载体 Skill 的 `diff-outline` 对账标题变化。LaTeX 的基线同样用 `vp-medium-latex` 的 `snapshot` 生成 `baseline.json`。
 
 ## 4. 之后
 
