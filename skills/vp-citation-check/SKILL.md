@@ -31,7 +31,7 @@ python <vp-citation-check 目录>/scripts/citations.py confirm <键> --evidence 
 python <vp-citation-check 目录>/scripts/citations.py gate
 ```
 
-6. **对账与报告**：`reconcile <论文文本文件>` 检查正文里的 `[3]`、`[2-4]`、`\cite{key}` 与登记的条目一一对应（有标记无条目报错，有条目无标记警告）；Word 先用 `vp-medium-word` 的 `mirror` 取文本，引用在文献管理器里时读管理器导出而不是渲染后的文本。`report --out <文件>` 生成表格，人工确认的条目单独列出数量和清单，写进交付阶段小结。
+6. **对账与报告**：`reconcile <论文文本文件>` 检查正文里的 `[3]`、`[2-4]`、`\cite{key}` 与登记的条目一一对应（有标记无条目报错，有条目无标记警告）；Word 先用 `vp-medium-word` 的 `mirror` 取文本，LaTeX 用 `vp-medium-latex` 的 `mirror`（镜像里的 `[引:键]` 也认）；文件里一个标记都找不到时报错，不算通过；引用在文献管理器里时读管理器导出而不是渲染后的文本。`report --out <文件>` 生成表格，人工确认的条目单独列出数量和清单，写进交付阶段小结。
 
 ## 在流程里的位置
 

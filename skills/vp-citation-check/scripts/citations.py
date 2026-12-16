@@ -6,7 +6,7 @@
   citations.py lookup [--keys a,b] [--offline] [--mailto ADDR]   query Crossref, DataCite, arXiv, doi.org; set each entry's status
   citations.py confirm KEY --evidence FILE --by user   human-confirmed: compare the evidence file with the entry, then record
   citations.py gate                       the hard gate: every entry verified or validly human-confirmed, none retracted
-  citations.py reconcile TEXTFILE         in-text markers ([3], [2-4], \\cite{k}) against the entries
+  citations.py reconcile TEXTFILE         in-text markers ([3], [2-4], \\cite{k}, the LaTeX mirror's [引:k]) against the entries
   citations.py report [--out PATH]        markdown table, with the human-confirmed list kept separate
 
 FILE defaults to .vp/state/citations.json (override with --file). Standard library only.
@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -85,8 +86,20 @@ def parse_bib(text):
 
 # ---------- matching ----------
 
+TEX_ACCENT = re.compile(r"\\[\"'`^~=.]\s*\{?\s*\\?([A-Za-z])\s*\}?|\\[uvHcdbkr]\s*\{\s*\\?([A-Za-z])\s*\}")
+TEX_LETTERS = {"\\ss": "ss", "\\o": "o", "\\O": "O", "\\l": "l", "\\L": "L", "\\ae": "ae", "\\AE": "AE", "\\aa": "a", "\\AA": "A"}
+
+
+def fold(text):
+    """Plain letters for comparison: BibTeX accents (Sch{\\"u}tze) and Unicode diacritics (Schütze) both become Schutze."""
+    text = TEX_ACCENT.sub(lambda m: m.group(1) or m.group(2), text or "")
+    text = re.sub(r"\\(ss|ae|AE|aa|AA|o|O|l|L)(?![A-Za-z])", lambda m: TEX_LETTERS["\\" + m.group(1)], text)
+    text = text.replace("ß", "ss").replace("ø", "o").replace("Ø", "O").replace("ł", "l").replace("Ł", "L").replace("æ", "ae").replace("Æ", "AE")
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
+
+
 def norm(text):
-    return re.sub(r"[\W_]+", "", (text or "").lower())
+    return re.sub(r"[\W_]+", "", fold(text).lower())
 
 
 def title_ratio(a, b):
@@ -417,6 +430,9 @@ def markers(text):
                 nums.add(int(part))
     for m in re.finditer(r"\\cite[a-z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", text):
         keys.update(k.strip() for k in m.group(1).split(",") if k.strip())
+    # The LaTeX mirror (latex_inspect.py mirror) rewrites \cite{k} as [引:k].
+    for m in re.finditer(r"[\[［]\s*引[:：]([^\]］]*)[\]］]", text):
+        keys.update(k.strip() for k in m.group(1).split(",") if k.strip())
     return nums, keys
 
 
@@ -520,8 +536,12 @@ def main(argv=None):
             print("FAIL " + q)
         for k in unused:
             print(f"WARN entry {k} is never cited in the text")
+        nums, keys = markers(Path(a.text).read_text(encoding="utf-8", errors="replace"))
+        if not nums and not keys:
+            print("FAIL no citation marker ([3], \\cite{key}, [引:key]) was found in this file: nothing was reconciled; pass the thesis text, or a file that keeps the markers")
+            return 1
         if not problems:
-            print("ok: every marker has an entry")
+            print(f"ok: every marker has an entry ({len(nums)} numbered, {len(keys)} keyed)")
         return 1 if problems else 0
     if a.cmd == "report":
         text = report(data)
@@ -535,4 +555,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # a Chinese Windows console is GBK; agents read UTF-8
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

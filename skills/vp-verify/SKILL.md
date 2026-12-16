@@ -46,7 +46,7 @@ python <vp-verify 目录>/scripts/verify.py packet <任务名> [--text-file <只
 
 四项都要在 `checks` 里记录：`consistency`（编号、交叉引用、术语、缩写）、`citation`（全部引用）、`numbers`（正文数字对数据）、`format`（规则里 L1 的脚本检查）。每项 `pass`（附命令和输出或文件）、`fail`，或 `degraded`（脚本不可用，改人工核验，必须有证据文件和 `confirmed_by: user`）。
 
-- 一致性：`python <vp-verify 目录>/scripts/verify.py sweep <论文文本文件>` 扫图表题注与正文引用：重复题注、悬空引用报错，缺号和没被引用的只警告。Word 先用 `vp-medium-word` 的 `mirror` 取文本；题注识别是按行形状猜的，警告要人看。Word 的样式与编号审计用 `vp-medium-word` 的 `audit`。
+- 一致性：`python <vp-verify 目录>/scripts/verify.py sweep <论文文本文件>` 扫图表题注与正文引用：重复题注、悬空引用报错，缺号和没被引用的只警告。Word 先用 `vp-medium-word` 的 `mirror` 取文本，LaTeX 用 `vp-medium-latex` 的 `mirror`（报出的行号是镜像里的行号）；`sweep` 只查图表题注与引用，**不查数字、单位和术语**；题注识别是按行形状猜的，警告要人看。Word 的样式与编号审计用 `vp-medium-word` 的 `audit`。
 - 引用：用 `vp-citation-check`，`gate` 通过写 `pass`，附命令和输出；脚本或网络不可用写 `degraded`。数字核对还没有专门的脚本，由主执行者逐项对数据文件，写成 `degraded` 并请用户确认，在阶段小结里写明。
 - 格式：Word 用 `vp-medium-word` 的 `check`。
 

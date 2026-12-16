@@ -11,14 +11,14 @@ description: 结构重组流程：备份，反向大纲，诊断缺失、重复�
 
 ## 步骤
 
-1. **备份**。Word：`vp-medium-word` 的 `backup`；LaTeX：Git 提交。把备份路径或提交号写进 `plan.json` 的 `backup`。**备份之前不移动任何东西。** 同时用 `vp-medium-word` 的 `snapshot` 或取文本镜像，存下重组前的文本。
+1. **备份**。Word：`vp-medium-word` 的 `backup`；LaTeX：Git 提交。把备份路径或提交号写进 `plan.json` 的 `backup`。**备份之前不移动任何东西。** 同时取一份重组前的文本存进记录目录：Word 用 `vp-medium-word` 的 `mirror`，LaTeX 用 `vp-medium-latex` 的 `mirror`。
 2. **反向大纲**（模板见 [反向大纲模板](assets/reverse-outline-template.md)）：先章节层，再逐章段落层。每个段落只写它实际传达的一个信息，与上一段的关系只用 cause、contrast、consequence、refinement、example 五种；对不上的是跳跃，一个段落有两个信息要拆分，追溯不到章节目标的要移走或删除。
 3. **诊断**（[诊断模板](assets/diagnosis-template.md)）：缺失、重复、顺序、论断无证据。论断对不对证据，查 `.vp/state/claims.json` 的 `support_status`。只描述问题，不改论文。
-4. **备选大纲，等用户确认**：至少两个，各写代价（要移动哪些段落、牵动哪些交叉引用），给推荐和理由，**标明判断不了的部分**。多个方向取舍时可用 `vp-brainstorming`。用户选定后把确认的标题顺序写进 `plan.json` 的 `headings`，写 `confirmed_by: user` 和日期。用户确认之前不动稿。
+4. **备选大纲，等用户确认**：至少两个，各写代价（要移动哪些段落、牵动哪些交叉引用），给推荐和理由，**标明判断不了的部分**。备选大纲之间取舍不下、需要先弄清用户到底要什么时，才用 `vp-brainstorming`。用户选定后把确认的标题顺序写进 `plan.json` 的 `headings`，写 `confirmed_by: user` 和日期。用户确认之前不动稿。
 5. **拆分、合并、移动**。
    - LaTeX：直接移动文本块，每一步一个提交。
    - Word：**只读载体，不自动写回**。写成逐项的 `move-sheet.md`（把哪一段从哪里移到哪里，编号和交叉引用怎么改），多设一次人工确认，由用户在 Word 里用修订模式操作；Word 的目录、题注、交叉引用是域，移动后要更新域并核对。
-6. **回归**（[回归模板](assets/regression-template.md)）。拿到重组后的文本后：
+6. **回归**（[回归模板](assets/regression-template.md)）。拿到重组后的文本后（论文拆成多个 `.tex` 文件时用 `mirror` 的输出，不用单个 `.tex`）：
 
 ```sh
 python <vp-restructure 目录>/scripts/restructure.py check-plan <plan.json> <重组后的文本>

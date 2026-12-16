@@ -175,6 +175,26 @@ class GateTests(unittest.TestCase):
         self.assertIn("marker [3] has no entry", r.stdout)
         self.assertIn("zzz", r.stdout)
 
+    def test_reconcile_reads_latex_mirror_markers(self):
+        self.sh("add", "--key", "a", "--title", "T")
+        (self.cwd / "m.md").write_text("见 [引:a]，另见 [引:a, missing]。", encoding="utf-8")
+        r = self.sh("reconcile", "m.md")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("missing", r.stdout)
+
+    def test_reconcile_without_any_marker_is_not_a_pass(self):
+        self.sh("add", "--key", "a", "--title", "T")
+        (self.cwd / "n.txt").write_text("这段文字没有任何引用标记。", encoding="utf-8")
+        r = self.sh("reconcile", "n.txt")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("no citation marker", r.stdout)
+
+    def test_surname_folds_tex_and_unicode_accents(self):
+        m = load(CIT)
+        self.assertEqual(m.surname('Sch{\\"u}tze, Hinrich'), m.surname("Hinrich Schütze"))
+        self.assertEqual(m.surname("Erd{\\H{o}}s, Paul"), m.surname("Paul Erdős"))
+        self.assertEqual(m.norm("Stra{\\ss}e"), m.norm("Straße"))
+
     def test_report_lists_manual_entries_separately(self):
         m = load(CIT)
         text = m.report({"entries": [{"key": "a", "status": "verified", "retraction": "not_flagged", "detail": "ok"},

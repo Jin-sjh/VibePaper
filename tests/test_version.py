@@ -120,6 +120,24 @@ class Version(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(self.read(".vp/versions/v1/files/figures/a.txt"), "图")
 
+    def test_latex_cut_takes_the_chapters_and_bib_and_diff_sees_them(self):
+        self.w("main.tex", "\\documentclass{book}\n% \\input{ignored}\n\\input{chapters/ch1}\n\\include{chapters/ch2.tex}\n\\bibliography{refs}\n")
+        self.w("chapters/ch1.tex", "\\chapter{一}\n\\input{chapters/part}\n")
+        self.w("chapters/part.tex", "正文")
+        self.w("chapters/ch2.tex", "\\chapter{二}")
+        self.w("refs.bib", "@book{a, title={T}}")
+        r = self.sh("cut", "--name", "a", "--note", "b", "--reason", "large", "--by", "user", "--file", "main.tex")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for rel in ("chapters/ch1.tex", "chapters/part.tex", "chapters/ch2.tex", "refs.bib"):
+            self.assertTrue((self.cwd / ".vp/versions/v1/files" / rel).is_file(), rel)
+        self.assertFalse((self.cwd / ".vp/versions/v1/files/ignored.tex").exists())
+        self.w("chapters/ch2.tex", "\\chapter{二，改过}")
+        out = self.ok("diff", "v1")
+        self.assertIn("1 differ", out)
+        self.assertIn("chapters/ch2.tex", out)
+        self.ok("restore", "v1", "--by", "user")
+        self.assertEqual(self.read("chapters/ch2.tex"), "\\chapter{二}")
+
     # --- diff ---
 
     def test_diff_claims_citations_and_headings(self):

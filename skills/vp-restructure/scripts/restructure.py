@@ -39,7 +39,7 @@ def headings(text):
         if m:
             out.append((len(m.group(1)), m.group(2)))
             continue
-        m = re.match(r"^\\(chapter|section|subsection|subsubsection)\*?\{(.+)\}", s)
+        m = re.match(r"^\\(chapter|section|subsection|subsubsection)\*?(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", s)
         if m:
             out.append(({"chapter": 1, "section": 2, "subsection": 3, "subsubsection": 4}[m.group(1)], m.group(2)))
     return out
@@ -141,4 +141,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):  # a Chinese Windows console is GBK; agents read UTF-8
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

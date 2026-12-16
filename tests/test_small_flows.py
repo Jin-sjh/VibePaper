@@ -121,6 +121,13 @@ class FixTests(Base):
 class RestructureTests(Base):
     DOC = "# 1 绪论\n\n背景段。\n\n问题段。\n\n# 2 方法\n\n方法段一。\n\n方法段二。\n\n# 3 结果\n\n结果段。\n"
 
+    def test_latex_heading_followed_by_label_on_the_same_line(self):
+        self.w("c.tex", "\\chapter{方法}\n\\section{整体框架}\\label{sec:framework}\n\\section[短]{融合 \\textbf{检索}}\\label{sec:f}\n")
+        out = self.sh(RES, "headings", "c.tex").stdout
+        self.assertIn("整体框架", out)
+        self.assertNotIn("label", out)
+        self.assertIn("融合 \\textbf{检索}", out)
+
     def test_headings_listing(self):
         self.w("d.md", self.DOC)
         self.assertIn("方法", self.sh(RES, "headings", "d.md").stdout)

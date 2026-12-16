@@ -39,7 +39,7 @@ python <vp-version 目录>/scripts/version.py change list          # 未发布�
 python <vp-version 目录>/scripts/version.py cut --name "导师第一轮意见后" --note "按导师 5 条意见改完第 3、4 章" --reason requested --by user
 ```
 
-论文主文件取 `.vp/manifest.json` 的 `paper.mainFile`，也可 `--file` 指定；有图、数据目录一并存的加 `--include 目录`。Word 文件在 Word 里打开时复制可能失败，让用户先保存并关闭。**不是 `--by user` 就不推。**
+论文主文件取 `.vp/manifest.json` 的 `paper.mainFile`，也可 `--file` 指定；LaTeX 主文件用 `\input`、`\include`、`\bibliography` 引入的章节和 `.bib` 会自动一并存下并在输出里列出；图、数据目录要一并存的加 `--include 目录`。Word 文件在 Word 里打开时复制可能失败，让用户先保存并关闭。**不是 `--by user` 就不推。**
 
 `version.py list` 看所有版本和未发布数量，`show v2` 看某个版本含哪些 change。
 
