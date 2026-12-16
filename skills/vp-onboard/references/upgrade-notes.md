@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.10.1
+
+- **变化**：`vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion` 由原样收录的上游英文版本改为按论文流程自己重写的中文版本，目录名和在 Engine 里的能力不变。`vp-brainstorming` 的冷读检查提示并入正文，删除 `builder-check-prompt.md`；删除 `vp-grilling/agents/openai.yaml`。三份沿用他人结构的参考文件（`vp-rule-intake` 的 `conflict-priority.md`、`vp-claims` 的 `claim-record.md`、`vp-medium-word` 的 `pandoc-loss.md`）改为自己组织和撰写，文件名、字段、取值和脚本行为都不变。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重装 `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion`、`vp-rule-intake`、`vp-claims`、`vp-medium-word` 的目录（整目录替换，不要留下旧的 `builder-check-prompt.md` 和 `agents/`）；受管文件不动，已有的 `claims.json` 和 `checklist.json` 不用改。
+- **进行中的任务**：无影响。
+
 ## 0.10.0
 
 - **变化**：新增 `vp-version`（`version.py`：发版式版本管理。归档的任务自动记为当前版本下的一条 change；只在用户确认后才推版本并快照文稿与 `.vp/state`；改动较大时提醒但不自动推；恢复时文稿和状态一起退回、列出将丢弃的改动、先留安全快照，并把与该版本不同的论断和引用标为待重新核验，未清除前 `gate` 不通过）。新增状态文件 `.vp/state/versions.json` 和目录 `.vp/versions/`。`archive.py` 在归档后自动记一条 change；`vp-assemble` 的最终门增加“版本恢复标记已清除”一行。

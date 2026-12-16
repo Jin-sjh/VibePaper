@@ -1,120 +1,56 @@
 ---
 name: vp-verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: 完成前验证：说出“完成”“通过”“已核验”“已修改”“没问题”之前，先在本轮运行对应的检查并读完输出，说法只说到证据覆盖的范围。阶段小结、交付、归档、发版、对外提交之前，以及转述子 agent 或上一轮的结果时使用。
 ---
 
-# Verification Before Completion
+# 完成前验证
 
-## Overview
+**先有本轮的证据，再有说法。** 证据是这一轮里实际运行的检查和它的输出，或实际打开核对过的文件。上一轮的结果、记忆里的结果、“应该没问题”都不是。
 
-**Core principle:** Evidence before claims, always.
+## 每个说法过一遍
 
-**Violating the letter of this rule is violating the spirit of this rule.**
+1. **点名**：这句话靠哪一项检查成立？点不出来，这句话就不能说。
+2. **运行**：在当前的文件上完整运行，不拿改动之前的结果顶替。
+3. **读完**：看退出码和每一条输出，数清不通过的、`SOFT` 的、降级的。
+4. **对照**：输出覆盖了这句话的全部范围吗？只覆盖一部分，就把话收窄到那一部分。
+5. **再说**：说法和证据一起写出来，写进阶段小结的“验证”一项和任务的 `verification.md`。
 
-## The Iron Law
+## 说法与证据
 
-```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
+| 要说的话 | 需要的证据 | 不算数的 |
+|---|---|---|
+| 论断已核验 | `vp-verify` 的 `gate` 通过，核验者是新鲜上下文，没有 HIGH | 自己重读了一遍；读回自己写下的答案 |
+| 引用都是真的 | `vp-citation-check` 的 `gate` 通过，并列出 `human-confirmed` 的条数 | 标识符能解析；凭记忆认得这篇文献 |
+| 正文和文献表对上了 | `reconcile` 的输出 | 新加的那几条查过了 |
+| 润色没改意思 | `vp-fix` 的 `invariants` 通过且没有 `SOFT`；有 `SOFT` 的逐处交给用户看过 | 只换了说法，意思没动 |
+| 数字、术语一致 | `vp-verify` 的 `sweep` 在改后的全文上运行 | 改到的那几处核对过 |
+| 格式符合学校要求 | 入库规则清单里能用脚本查的条目逐条有结果（Word 用 `vp-medium-word` 的 `check`）；版面项由用户在 Word 或 PDF 里目视确认 | 用的是学校模板 |
+| 能编译 | `vp-medium-latex` 的 `compile` 本轮退出码 0 | 上次编译过；只改了文字 |
+| 任务做完了 | `tasks.md` 每项打勾且 `verification.md` 各有一行，对应阶段的 `gate` 通过 | 主要的都做了 |
+| 意见都回应了 | `vp-respond` 的 `check` 带 `--after` 通过：每条意见有去向，改后文字在修订稿里找得到 | 回复信里每条都写了 |
+| 可以提交了 | `vp-assemble` 的 `gate` 每一行通过 | 各任务都归档了 |
+| 子 agent 做完了 | 打开它的产物核对，或重跑它声称通过的检查 | 它报告成功 |
+| 已经在 Word 里改了 | 用户改完后，用脚本检查新文件 | 修改单交给用户了 |
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+表里没有的说法，按第 1 步自己点名检查。
 
-## The Gate Function
+## 说到哪一步
 
-```
-BEFORE claiming any status or expressing satisfaction:
+- **脚本通过只覆盖它数的项目。** 每个 Skill 末尾的“脚本能做什么、不能做什么”划了边界：`invariants` 通过说明数字和引用标记没变，不说明意思没变。边界之外的部分写“未核验”。
+- **降级要写出来。** 没有 Python、索引连不上、没有编译器时，门降级为人工核验：写“降级为人工核验”，附证据文件路径和确认人，不写“通过”。连不上索引的引用核验报告为部分完成。
+- **人做的确认写明是谁。** `confirm --by user` 只在用户本轮明确同意之后运行。
+- **没运行的写没运行。** 说明原因和没覆盖的范围，放进“未解决”。
 
-1. IDENTIFY: What command proves this claim?
-2. RUN: Execute the FULL command (fresh, complete)
-3. READ: Full output, check exit code, count failures
-4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
-   - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
+## 开口前自查
 
-Skip any step = lying, not verifying
-```
+出现下面的情况，回到第 1 步：
 
-## Common Failures
+- 话里有“应该”“大概”“看起来”“基本上”。
+- 检查还没运行，已经在写“已完成”“搞定了”或表示满意。
+- 检查之后又改过文件，用的还是改之前的结果。
+- 只跑了一部分，准备推到全部。
+- 要进入下一个任务、归档、发版或对外提交，而本阶段的 `gate` 是之前跑的。
 
-| Claim | Requires | Not Sufficient |
-|-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
-| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
-| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
-| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
-| Agent completed | VCS diff shows changes | Agent reports "success" |
-| Requirements met | Line-by-line checklist | Tests passing |
+## 来源
 
-## Red Flags - STOP
-
-- Using "should", "probably", "seems to"
-- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
-- Trusting agent success reports
-- Relying on partial verification
-- Thinking "just this once"
-- Tired and wanting work over
-- **ANY wording implying success without having run verification**
-
-## Rationalization Prevention
-
-| Excuse | Reality |
-|--------|---------|
-| "Should work now" | RUN the verification |
-| "I'm confident" | Confidence ≠ evidence |
-| "Just this once" | No exceptions |
-| "Linter passed" | Linter ≠ compiler |
-| "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
-| "Partial check is enough" | Partial proves nothing |
-| "Different words so rule doesn't apply" | Spirit over letter |
-
-## Key Patterns
-
-**Tests:**
-```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
-❌ "Should pass now" / "Looks correct"
-```
-
-**Regression tests (TDD Red-Green):**
-```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
-❌ "I've written a regression test" (without red-green verification)
-```
-
-**Build:**
-```
-✅ [Run build] [See: exit 0] "Build passes"
-❌ "Linter passed" (linter doesn't check compilation)
-```
-
-**Requirements:**
-```
-✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
-❌ "Tests pass, phase complete"
-```
-
-**Agent delegation:**
-```
-✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
-❌ Trust agent report
-```
-
-## When To Apply
-
-**ALWAYS before:**
-- ANY variation of success/completion claims
-- ANY expression of satisfaction
-- ANY positive statement about work state
-- Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
-
-**Rule applies to:**
-- Exact phrases
-- Paraphrases and synonyms
-- Implications of success
-- ANY communication suggesting completion/correctness
+“先点名检查、本轮运行、读完输出、说法不超过证据”的做法，以及“说法、证据、不算数的”三栏对照的形式，借自 obra/superpowers 的 `verification-before-completion`（MIT）。文字和各行内容是本仓库按论文流程自己写的，见仓库根目录 `THIRD_PARTY_NOTICES.md`。
