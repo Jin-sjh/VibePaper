@@ -1,30 +1,46 @@
 ---
 name: vp-grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: 需求澄清：研究问题、论断、范围或验收说不清时，把待定的事排成决策树，一轮问完当前能问的全部问题，每题带推荐答案，直到没有靠默认假设撑着的决定。事实由 Agent 自己查，决定留给用户，只有导师或学校能定的单独列出。用户要求追问、盘问、把想法问透时也使用。
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+# 需求澄清
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+把要澄清的事看成一棵**决策树**：每个决定下面挂着依赖它的决定。目标是走完整棵树，不留默认假设。
 
-Format a round like so:
+## 分清三类问题
+
+| 类 | 例子 | 怎么办 |
+|---|---|---|
+| 事实 | 论断清单里现在怎么写、学校模板怎么规定、第 3 章目前的结构、某篇文献说了什么 | 自己查：`.vp/state/claims.json`、`.vp/rules/` 下入库的规则、论文主文件、`.vp/artifacts/project/decisions.md`。有子 agent 就派一个去查，不拿去问用户 |
+| 决定 | 研究问题怎么收窄、论断写到多强、哪些不做、什么算验收通过 | 问用户，带推荐答案 |
+| 外部决定 | 导师是否同意改题、学校是否接受某种格式 | 用户代答不了。记为“待导师确认”或“待学校确认”，写明要问谁、问什么，不让用户猜 |
+
+已经确认过的决定（决策记录、已确认的 brief 和提案里的）不重新问。
+
+## 一轮一轮问
+
+**当前可问的问题**是前提都已定下的那些。每一轮把它们全部问出来，然后等用户回答；答案依赖本轮另一个问题的，留到下一轮。还在查的事实算没定下的前提：只有依赖它的问题等着，其余照问。
+
+每题一个编号、一个标题、问题正文、你的推荐答案和一句理由。问题的写法要让用户答“是”就等于采纳推荐：
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Q1 论断强度：第 4 章现有两组实验，样本都来自同一所学校。C2 写成“在本数据集上观察到”还是“表明”？
+推荐：写“在本数据集上观察到”。两组实验不独立，撑不起“表明”。
 
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
+Q2 范围：跨学校的对比是否不做？
+推荐：不做，写进“不做什么”。现有数据做不了，补数据赶不上送审。
 ```
 
-Word each question so "yes" accepts your recommended answer.
+推荐来自论文的目的、已有的证据和已入库的规则，不来自哪种写起来省事。判断不了的写“判断不了”和缺什么信息。
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+用户每答一轮，把定下的决定记下来，重新算当前可问的问题，再问下一轮。
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+## 完成标准
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+当前可问的问题为空：每个分支都问到了，每个决定要么由用户定下，要么标为“待导师确认”“待学校确认”。把全部决定列成一张清单给用户，**用户说这份清单对，才算结束**。
+
+清单交回调用它的阶段，由那个阶段写进自己的产物（brief、提案、方案）；没有阶段接收时，追加到 `.vp/artifacts/project/decisions.md`。澄清过程里不动论文正文。
+
+## 来源
+
+分轮问当前可问的问题、每题带推荐答案、事实自己查的做法借自 mattpocock/skills 的 `grilling`（MIT），文字是本仓库自己写的，见仓库根目录 `THIRD_PARTY_NOTICES.md`。

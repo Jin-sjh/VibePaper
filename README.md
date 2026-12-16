@@ -338,7 +338,7 @@ Agent 会一次问你一个问题：项目路径和你用的 Agent；只写论�
 | [vp-version](skills/vp-version/SKILL.md) | 发版式版本管理：change、版本快照、恢复、对比 |
 | [vp-submit](skills/vp-submit/SKILL.md)、[vp-defense](skills/vp-defense/SKILL.md)、[vp-assemble](skills/vp-assemble/SKILL.md) | 行政节点与提交、答辩材料、收尾组装与最终完整性门 |
 | [vp-medium-word](skills/vp-medium-word/SKILL.md)、[vp-medium-latex](skills/vp-medium-latex/SKILL.md) | 载体：Word 与 LaTeX 的只读检查、基线、备份 |
-| 其余 `vp-` 开头的 Skill | `vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion`：通用方法，来自上游开源项目并做了适配，见 [上游映射表](UPSTREAM.md) |
+| [vp-grilling](skills/vp-grilling/SKILL.md)、[vp-brainstorming](skills/vp-brainstorming/SKILL.md)、[vp-verification-before-completion](skills/vp-verification-before-completion/SKILL.md) | 通用：需求澄清、方案比较、完成前验证。做法借自开源项目，按论文流程自己重写，来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
 ## 工作原理
 
@@ -377,4 +377,4 @@ python -m unittest discover -s tests
 
 ## 许可证
 
-本仓库以 [MIT](LICENSE) 许可证发布。收录的第三方内容的来源与各自的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [上游映射表](UPSTREAM.md)。仓库骨架从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。
+本仓库以 [MIT](LICENSE) 许可证发布。借鉴和复用的第三方内容的来源与各自的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；当前没有原样收录的上游 Skill，历史记录见 [上游映射表](UPSTREAM.md)。仓库骨架从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。

@@ -6,32 +6,18 @@
 
 ## 复用的内容（MIT）
 
-### obra/superpowers
-
-- 许可证：MIT，Copyright (c) 2025 Jesse Vincent
-- 固定提交：`22f0b463e7a5e579904dd6211a520321035526f7`（经代码版 VibeRigor 收录，见 `UPSTREAM.md`）
-- 用到的文件：`skills/brainstorming`、`skills/verification-before-completion`
-- 改动：见 `UPSTREAM.md`
-
-### mattpocock/skills
-
-- 许可证：MIT，Copyright (c) 2026 Matt Pocock
-- 固定提交：`fe3b143d813e0d9f0b22531e4e4c5f239745d643`（经代码版 VibeRigor 收录）
-- 用到的文件：`skills/productivity/grilling`
-- 改动：仅改名
-
 ### zyhsechub/chinese-thesis-workbench-skill
 
 - 许可证：MIT，Copyright (c) 2026 Zyhsec
 - 固定提交：`1dac3f89b293a5827a0bf5fc538dcd3a184cead8`，于 2026-12-07 读取
 - 用到的文件：`references/standards/standards-and-template-resolution.md`（来源优先级、冲突处理表、输出约定）、`references/standards/style-extraction.md`（样式观察的区分方式）
-- 位置与改动：`skills/vp-rule-intake/references/conflict-priority.md`。内容为改写：来源类别对应本仓库清单的 `kind` 字段，国标版本的处理、冲突表和五部分输出沿用其结构，增加“同一级互相矛盾列给用户”一行；样式观察一节只借区分已观察与未确认的做法，没有借其脚本。
+- 位置与改动：`skills/vp-rule-intake/references/conflict-priority.md`。v0.10.1 起不再沿用其表格和章节结构，按“算不算规则、冲突时听谁的、没人规定时怎么办”三问自己重写。仍然借用的做法：来源的优先顺序（对应清单的 `kind` 字段和 `checklist.py` 的 `SOURCE_PRIORITY`）、内置默认不覆盖学校模板、国标版本跟学校走、已观察与未确认分开。“同一级互相矛盾列给用户”“优先顺序只管版面和写法”是本仓库增加的；没有借其脚本。
 
 ### 第 3 批复用的 MIT 项目
 
 | 项目 | 固定提交 | 用到的文件 | 改动 |
 |---|---|---|---|
-| galaxy-dawn/claude-scholar（Copyright (c) 2026 Gaorui Zhang，MIT） | `a37613ce49bd3e1fafce05cd47ac804bc9d5d04f`，2026-12-07 读取 | `skills/research-ideation/references/research-contract.md` | 数据模型（研究问题卡、证据记录、论断候选、来源可信度、晋升门、强度规则）译成中文并改成 JSON 键，位于 `skills/vp-claims/references/claim-record.md`；`claims.py` 的校验规则是本仓库自己写的，其中“项目笔记强度上限 observed”“仅摘要强度上限 speculative”“strong 需两条证据”“升级必须带证据”是本仓库增加的 |
+| galaxy-dawn/claude-scholar（Copyright (c) 2026 Gaorui Zhang，MIT） | `a37613ce49bd3e1fafce05cd47ac804bc9d5d04f`，2026-12-07 读取 | `skills/research-ideation/references/research-contract.md` | 数据模型（研究问题卡、证据记录、论断候选、来源可信度、晋升门、强度规则）改成 JSON 键，字段名和取值沿用，位于 `skills/vp-claims/references/claim-record.md`；该文件 v0.10.1 起不再是原文的翻译，按三张表各带“校验”一列自己重写，字段因 `claims.py` 按字面比对而保留；`claims.py` 的校验规则是本仓库自己写的，其中“项目笔记强度上限 observed”“仅摘要强度上限 speculative”“strong 需两条证据”“升级必须带证据”是本仓库增加的 |
 | research-equality/re-paper-writing（Copyright (c) 2026 Research-Equality，MIT） | `4aa7e40c5e1b9780fbc5d1519df63eb3ba37ff4f`，2026-12-07 读取 | `skills/claim-evidence-map/SKILL.md` | 只借支持状态的三级划分与“没有锚点不得算有证据”“优先收窄论断”的规则；其 `high-risk-zones.md` 没有读；第四个标签“证据与论断不一致”是本仓库增加的 |
 
 ### 第 4 批复用的 MIT 项目
@@ -80,7 +66,7 @@
 |---|---|---|---|---|
 | the-shy123456/thesis-docx | `df5ad2e8c5e786ecf4fcfd8023b6ed4f789a38dc` | MIT | `scripts/audit_docx_ooxml.py` 的隐藏格式检查角度：标题直接缩进覆盖样式、`firstLineChars`、REF 域结果多片段 | `skills/vp-medium-word/scripts/docx_inspect.py` 的 `audit`，`references/audit-flags.md` |
 | JustNSim/cn-thesis-docx-skills | `5f28e8e5fcdcd1421b60cb91876068cc08c16680` | MIT | `references/template-policy.md`：在模板副本上工作、不覆盖原文件、结构性改动前带时间戳备份、域更新后无法目视验证时要如实报告 | `vp-medium-word` 的备份与“写回”边界规则；其标题漂移比对脚本没有读，`diff-outline` 是自己的实现 |
-| UmmItKin/ummitstack | `35c7942986b539e93d6cdd6e3b8e41b20c0303f5` | MIT | `skills/docx-reverse-pandoc/references/notes.md`：Word 转文本会丢什么（域、批注、修订、空段落、文本框、公式等） | `skills/vp-medium-word/references/pandoc-loss.md`（改写，且把对方“已测试”的结论降为“可能”） |
+| UmmItKin/ummitstack | `35c7942986b539e93d6cdd6e3b8e41b20c0303f5` | MIT | `skills/docx-reverse-pandoc/references/notes.md`：Word 转文本会丢什么（域、批注、修订、空段落、文本框、公式等） | `skills/vp-medium-word/references/pandoc-loss.md`（v0.10.1 起按“想知道什么、改用哪个子命令”自己重写，只参考其清单的范围；对方“已测试”的结论仍降为“可能”） |
 
 zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该来源仍只用于第 1 批已登记的两个文件。
 
@@ -104,6 +90,16 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 | pedrohcgs/claude-code-my-workflow `respond-to-referees` | `fe7077463c06e6d1572bb6c13d1b00525a4ff28e` | MIT | `SKILL.md`；`templates/` 目录没有内容可读 | 改动位置要去修订稿里核对（防编造“已在某页补充”）、四类覆盖标签的思路、没响应的意见必须点名 | `skills/vp-respond/scripts/respond.py` 的 `--after` / `--before` 核对（自己写） |
 
 没读到的来源：boom5426 `triage-and-stance` 与 `final-audit`、thesis-defense-pptx 的质量门没有克隆，也没读内容，没有借用任何东西；`vp-defense` 的幻灯片图表来源检查、讲稿计时、预案检查，以及 `vp-submit`、`vp-assemble` 全部是自己写的。上述来源的字数、页数、期刊格式规则没有借用。
+
+## v0.10.1：三个通用 Skill 改为自己重写（未复制文字）
+
+`vp-brainstorming`、`vp-verification-before-completion`、`vp-grilling` 在 v0.1.0 到 v0.10.0 期间是原样收录的上游英文 Skill（MIT）。v0.10.1 起按论文流程用中文重写，上游文字和附属文件（`builder-check-prompt.md`、`agents/openai.yaml`）已删除。这里登记借了什么做法。
+
+| 来源 | 固定提交 | 许可证 | 读过的文件 | 借鉴的做法 | 落在哪里 |
+|---|---|---|---|---|---|
+| obra/superpowers（Copyright (c) 2025 Jesse Vincent） | `22f0b463e7a5e579904dd6211a520321035526f7`（经代码版 VibeRigor 收录的版本） | MIT | `skills/brainstorming/SKILL.md`、`builder-check-prompt.md` | 动手前先读现状、先问为什么；方案单独摆出来由用户选；成文后交给没参与对话的读者冷读，问题分三类处理；确认之前不动笔；样段单独标记 | `skills/vp-brainstorming/SKILL.md`。方案的比较项（证据、牵动、L4）、与 `vp-fix`、`vp-grilling`、`vp-alternatives` 的分流、产物位置是本仓库自己的 |
+| obra/superpowers | 同上 | MIT | `skills/verification-before-completion/SKILL.md` | 说之前先点名检查、本轮运行、读完输出；“说法、证据、不算数的”三栏对照的形式；转述他人结果前自己核对 | `skills/vp-verification-before-completion/SKILL.md`。表中各行、脚本边界、降级的写法是本仓库自己的 |
+| mattpocock/skills（Copyright (c) 2026 Matt Pocock） | `fe3b143d813e0d9f0b22531e4e4c5f239745d643`（经代码版 VibeRigor 收录的版本） | MIT | `skills/productivity/grilling/SKILL.md` | 把待定的事看成决策树，每轮问完前提已定的全部问题，每题带推荐答案，事实由 Agent 自己查 | `skills/vp-grilling/SKILL.md`。事实、决定、外部决定三分和“待导师确认”是本仓库自己的 |
 
 ## 第 8 批：没有借用外部来源
 

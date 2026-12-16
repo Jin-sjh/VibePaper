@@ -43,3 +43,4 @@
 | 8 | 分叉与取舍：`vp-alternatives` | v0.8.0 |
 | 9 | LaTeX 载体：`vp-medium-latex` | v0.9.0 |
 | 10 | 版本管理：`vp-version` | v0.10.0 |
+| — | 三个通用 Skill（`vp-grilling`、`vp-brainstorming`、`vp-verification-before-completion`）由收录的上游版本改为自己重写 | v0.10.1 |

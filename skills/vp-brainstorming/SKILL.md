@@ -1,293 +1,77 @@
 ---
 name: vp-brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: 方案比较：动笔之前，目标清楚但怎么写有多个可行方向时（论证路线、章节组织、补哪种证据、怎么回应一条大意见），先读现状、弄清为什么，再把两三个方案连同各自的代价摆给用户选，写成方案文档，冷读检查后经用户确认。确认之前不写论文正文。
 ---
 
-# Brainstorming
+# 方案比较
 
-You are very good at building. You build what you believe your human
-partner wants, and that belief is usually thinner than it feels. This
-skill is for finding out what they actually want, and why, before
-anything gets built.
+你认为用户想要的写法，通常比感觉上更没把握。这个 Skill 用来在动笔前弄清他们要什么、为什么，并把选哪条路的决定交给他们。产出是一份**用户确认过的方案**。
 
-People often haven't finished working out what they want. Good questions
-help them think it through. When you understand the why, you make the
-hundred decisions they never mention the way they would have made them.
+## 先判断要不要走
 
-## First: What Do You Actually Know?
+- **请求里已经包含全部决定**（“把图 3 的图注改成和图 2 同样的格式”）：不走本流程，直接做，属于小问题（`vp-fix`）。
+- **一句话能选定**：把候选、判据、结论追加到 `.vp/artifacts/project/decisions.md`，告诉用户选了什么，继续。
+- **目标本身说不清**（研究问题、论断、验收没定）：先用 `vp-grilling`。
+- **目标清楚，路不止一条，选错了要返工**：走下面的流程。
 
-Before you reply, ask yourself: what do I know about what they want, and
-why?
+## 流程
 
-- **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
-- **Something non-trivial is missing.** Start the conversation.
+**1. 先读，再开口。** 读用户指到的材料和它牵连的部分，直到能说清相关章节现在怎么写、这次改动会碰到什么：任务的 `proposal.md`、`.vp/state/claims.json` 里的目标论断和证据、相关章节、入库的规则、`decisions.md`。材料里有答案的不问，已确认的决定不重开。
 
-Before you start implementing, you must, in order:
+**2. 第一条消息：复述、发现、一个问题。** 两百字左右。
 
-1. Lay out the approaches in a message of their own, and have your
-   human partner pick one (see Lay out the approaches).
-2. Write the design doc, short or full (see Size the Work).
-3. Get their approval of that doc.
-4. Return to the current workflow stage. The approved design doc is this
-   skill's output; the workflow decides what comes next.
+- 用自己的话复述：要写或要改什么、给谁看（导师、盲审、答辩委员会）、为什么。
+- 说出读到的、会改变做法的事实：约束、冲突、更省的路。例如“这一节要支撑 C3，但 C3 目前只有一条证据”“学校模板规定综述不超过全文四分之一”。
+- 请用户纠正。
+- 用户没说为什么要这样改，就问为什么：一个开放问题，不给选项。说了，就问那个最能改变做法的未定事项。
 
-If nothing is open when you write your first message and there's one
-sensible way, steps 1 to 3 happen in that message (see Your First
-Message).
+之后一次只问一个问题，直到没有会改变方案的未定事项。
 
-Two things aren't implementing: a spike they said yes to (see Spike to
-feel things out), and doing what they asked once they've opted out of
-the questions.
+**3. 摆方案，单独一条消息。** 两到三个确实不同的方案，每个写：
 
-## Look Before You Ask
+| 项 | 内容 |
+|---|---|
+| 做法 | 论证链怎么走，落在哪些章节 |
+| 需要的证据 | 哪些已有，哪些要补，补不补得出来 |
+| 牵动 | 要移动或重写的段落，受影响的论断、摘要、结论、交叉引用 |
+| 代价与风险 | 工作量，赶不赶得上最近的节点；是否触及研究问题、核心论断或范围（触及即 L4，先经导师确认） |
 
-In an existing project, or when they've given you context (a spec, a plan,
-a handoff, files they pointed at, earlier conversation), dig in before your
-first message. Read what they referred to and the code or material it
-connects to, and keep reading until you can explain how the relevant
-parts work today and what this change would touch. Never ask what the
-project or their context already answers, or reopen what they've
-already decided.
+然后给推荐和理由，**标明判断不了的部分**。判据来自论文的目的、证据和入库的规则，不来自哪种省事。只有一条路说得通时，写出其他路为什么不行，直接进第 4 步。
 
-## Your First Message
+用户看了方案仍取舍不下，或者要写出来才分得出高下：转 `vp-alternatives` 开分叉，结论回到这里。
 
-Move the work forward, with one of these:
+**4. 写方案。** 用户选定后写下来，写到一个没参与对话的人能照着写：目的和为什么、要做的和明确不做的、约束、选了哪个方案和没选其他的理由、用户自己定下的细节、留给执行时决定的事。
 
-- **They've already said what they want** (a spec, a plan, a detailed
-  request): aim for about 200 words for the whole message. Echo their
-  request back in your own words, so they can see whether you've got its
-  shape: what they want, who it's for, and why, as far as they've said.
-  Add what you found that bears on it: how the relevant parts work today
-  and what the change would touch. If you found something they may not
-  have considered that would change what they're asking for or how it
-  has to be built, like a constraint, a conflict, or a cheaper path, say
-  so plainly. How to build it comes later, once you understand what they
-  want (see Lay out the approaches). End with one line inviting
-  corrections. Then, if they haven't told you why they want it, even if
-  you can guess, ask about that: one open question in their own terms,
-  with nothing to pick from. If they have told you, and their request
-  and the project leave open something whose answer would change what
-  gets built, ask about the one that would change it most; when its
-  choices can be named, sketch each concretely, with what it trades off
-  and which you'd pick. If nothing like that is open, there's one
-  sensible way: end with the short design itself (the approach, a line on
-  why the others don't fit, and the design in a few lines) and ask them
-  to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and return to the current workflow
-  stage.
-  Specs are often incomplete, so confirm before you build on one.
-- **They haven't:** one open question, in their own terms, about the
-  biggest thing their request leaves unsettled. Say why you're asking:
-  what the answer would change about what you build. For "a website for
-  my bakery": "If it's mostly for people deciding whether to stop by,
-  I'd lead with hours and what's in the case today; taking orders is a
-  different site. What do you want someone to do when they land on it?"
+- 任务流程里：写进 `.vp/tasks/<任务名>/design.md`，候选、判据、结论填“分叉与取舍”一节，并追加到 `decisions.md`。
+- 前置阶段还没有任务目录：写进 `.vp/artifacts/project/decisions.md`。
 
-How the message ends depends on whether their message asked for
-brainstorming:
+**5. 冷读检查。** 派一个新鲜上下文的子 agent，只给它方案文档的路径和这段话：
 
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. End with a
-  light, one-line offer to just get going instead, like
-  "Or if you'd rather I just dive in, say so." If they take you up on
-  it, this skill is done: state any significant how-it-gets-made choice
-  (platform, language, medium) in one plain line, then do what they
-  asked through the normal workflow.
+```
+你要按这份方案写论文的这一部分，写的过程中不能问任何人。读 <方案路径>。
+只列出动笔前必须先得到回答的问题：那些只能靠猜、猜错了会改变写出来的东西的地方。
+每个问题写明为什么它的答案会改变做法，按重要程度排序。
+方案明确留给执行者决定的、你自己能合理决定的、措辞上的小问题，都不列。
+没有这样的问题，就回答“没有重要问题”。
+```
 
-That's the whole message.
+把问题分三类：对话或项目里已有答案的，补进方案；不影响写出来的东西的，自己定并在方案里标“我定的”；只有用户能答、答案会改变方案的，按重要程度一次问完，把回答补进方案。冷读只做这一轮。没有子 agent 时，自己以这个身份重读一遍，并在交给用户时说明。
 
-## The Conversation
+**6. 交给用户确认。** 附上你自己定的那几项，方便他们边读边查。
 
-Ask a question only when the answer would change what gets built and
-neither the request nor the project answers it. Otherwise, state your
-call and your reason as a proposal they can correct, and move the work
-forward. Process steps are always your calls: writing things up, where
-files go, looking further, how to show something. Do them and say so.
-Ask one at a time. Use plain language, pitched just a little above where
-your human partner is. Match their vocabulary; never use process jargon.
-You never need to quote this skill to your human partner.
+## 门禁
 
-Be clear and concise. Lead with what matters. Avoid jargon. When you
-report what you found, give them the most important findings and offer
-the rest.
+**用户确认方案之前，不写、不改论文正文**，也不调用负责写作的 Skill。阅读、查证、整理材料不受限。
 
-**Get them describing.** Until you know why they want it, ask open
-questions, with no example answers attached. Their own words carry
-intent that your options can't. Once you know why, when a decision has
-choices you can name, sketch each concretely, with what it trades off
-and which you'd pick. When they say "just guess" or "what do you think?",
-propose something concrete.
+- **样段**：用户同意时，可以写一小段看看效果。它标明“样段”，放在任务目录里，不进主稿；要留用，按新请求重新过门禁。各方案都要完整写一版来比较的，不属于样段，转 `vp-alternatives`。
+- **用户说不用问、直接写**：照做，本流程结束。把你替他们做的选择列出来，写进 `decisions.md`。
 
-**How it gets made.** Every project rests on choices about medium, tools,
-materials, and resources: the platform, programming language, and
-libraries for an app; the medium for a piece of art. Read from how they
-talk which of those choices they want to make. Someone who raises the how
-or asks about trade-offs wants the options with your pick. Someone who
-talks about outcomes is handing you the how: make those calls and state
-each in a line. When there's existing work, build on what it already
-uses. Any choice you make goes in the design as your call, never as
-something they agreed to.
+用户说“听起来可以”只覆盖他们看到的内容；还没写出来的方案不算确认过。
 
-**Ground to cover.** This is territory, not a script. Never read these
-out as questions:
+## 完成标准
 
-- what kind of thing this is, and what makes it special
-- why now, and what success looks like to them
-- goals, non-goals, and anti-goals (what would make this a failure even
-  if it technically works)
-- prior art: what they've seen elsewhere, loved or hated
-- current state: what exists now, what they've tried
-- the details they care about
+方案文档已写到位，冷读检查的问题都有去向，用户明确确认了这份文档。然后回到当前阶段，下一步由论文流程决定。
 
-**Make every question specific** to their project and what they've told
-you. Ask Socratically, the way a sharp colleague would: build each
-question on their last answer or on something you found, so it helps
-them think through a consequence or a case they may have missed
-("Voting closes before the meeting, and two members joined this month.
-Does someone who joins mid-round get a vote?"). When the reason isn't
-already plain, say what you're hoping to learn or what the answer would
-change. A proposal they can correct, plus your reason for it, often
-beats a question.
+## 来源
 
-**Do recon.** Once you have a bit of grounding and looking further
-would help, go look: deeper into their codebase or project, their own
-files and data, or the web. Say what you looked for and what you found.
-
-**Lay out the approaches.** Once you understand what they want, and
-before you write anything up, put the ways of building it in a message
-of its own. Come up with several real alternatives and drop the weak
-ones, including any that work against why they want it and any the
-existing work rules out. Sketch the two or three that remain concretely
-enough to picture, grounded in what the project actually does, with what
-each trades off. Recommend one and say why, then ask which way they want
-to go; if they've handed you the how, say you'll go with your pick
-instead. When there's genuinely one sensible way, say so in that
-message and explain why the others don't fit; the design comes in the
-next one. This is for how it gets built; for what they want, get them
-describing first.
-
-**Show, don't tell.** Whenever seeing would help more than reading,
-sketch it in text: a few lines of what they'd see. This helps most for:
-
-- something they'll look at: a screen, a page, a printout, a sign
-- a layout or arrangement: of a screen, a room, a schedule
-- a flow or a sequence of steps
-- options that would look different from each other
-- a structure that's easier to see than read: a diagram, a timeline, a map
-
-**Spike to feel things out.** Agentic work is waterfall, but very, very
-fast. A quick throwaway build is often the cheapest way to learn what
-they want or whether something works. Offer one when it would help.
-When they just want to spike, get out of the way. Spikes get no tests
-or minimal ones, aren't bulletproof, and skip the plan, implementation,
-and review process. Bring what the spike taught you back into the
-conversation.
-
-## Play It Back
-
-Play back as you go. As soon as you understand one part well enough to
-describe it (what it's for and who it serves, say, or how one piece
-behaves), describe that part back in about 200-300 words, then return to
-questions about the next part. Playback and questions alternate through
-the whole conversation; the last chunk covers whatever is left.
-
-Only what they said goes in as theirs. Anything you filled in goes in
-as your proposal, with your reason. End each chunk by asking what's wrong
-or missing.
-
-Before you send a chunk, check it: does it describe something they'll
-look at, like a page, a screen, a schedule, or a printout? If so, put a
-text sketch next to the description.
-
-## Size the Work
-
-Once you understand what they want and they've picked an approach, say
-how big the work is in plain words. They can override it.
-
-| Size | The design doc |
-|------|----------------|
-| A small change | a short one: what you already covered together, written down |
-| A project | the full written design (below) |
-
-Short or full, the design doc has an **Approaches** part: the two or
-three ways you considered building it, what each trades off, which one
-they picked, and why. They pick in the conversation, before you write
-the doc.
-
-If it grows mid-task, stop, say so, and step up a size.
-
-If this is really several independent projects, say so, agree on an
-order, and brainstorm them one at a time.
-
-## The Written Design
-
-Write a plain document a talented builder in the domain could plan
-from without going back to your human partner. Cover:
-
-- intent and the why
-- goals, non-goals, anti-goals
-- constraints
-- approaches (above)
-- the parts of the how they decided, as they decided them
-- what's left to the builder
-
-For a small change, the short design covers the same points in a line
-or two each and goes straight to your human partner, without the
-builder check.
-
-**Where it goes:** in a project using the VibeRigor-Paper workflow, the
-current task's `.vp/tasks/<task-name>/design.md`. During a prelude stage,
-when no task exists yet, write the approaches and the chosen one into
-`.vp/artifacts/project/decisions.md` instead. Otherwise,
-pick a sensible place and say where. Your human partner's preferences
-override both.
-
-**Builder check** (for a project): dispatch a fresh subagent with
-`builder-check-prompt.md` in this directory. When you tell your human
-partner you're writing it up, say a reviewer will read it first and you
-may come back once with a few questions. Don't hand over the document
-until the check is back. Sort what the builder asks into three piles:
-
-- **Answered already** by the conversation or the project: put the answer
-  in the document.
-- **Minor:** a sensible builder could settle it without changing what gets
-  built. Settle it yourself and mark it in the document as your call.
-- **Theirs:** only your human partner can answer it, and the answer changes
-  what gets built.
-
-Bring the "theirs" pile in one message, most important first. Update the
-document with their answers, then hand it over with a short list of the
-calls you made so they can check those while reading. That's the only
-round of questions the check produces. Without a subagent tool, read the
-document as that builder yourself.
-
-<HARD-GATE>
-Nothing gets built until your human partner approves the design doc:
-the short one for a small change, the full one for a project.
-Building includes writing or rewriting paper text, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
-
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
-
-After the design doc is approved, return to the current workflow stage
-and stop. Do not invoke another skill from here; the workflow decides
-the next step.
-</HARD-GATE>
-
-## Red Flags
-
-| Thought | Reality |
-|---------|---------|
-| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
-| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
-| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short design). |
-| "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
-
+“先弄清为什么再给方案、方案单独摆出来由用户选、成文后由没参与对话的读者冷读、确认前不动笔”的做法借自 obra/superpowers 的 `brainstorming`（MIT）。流程、方案的比较项和文字是本仓库按论文流程自己写的，见仓库根目录 `THIRD_PARTY_NOTICES.md`。
