@@ -21,6 +21,7 @@ description: 收尾阶段的组装与终检：写绪论、综述、摘要、结�
 编号、交叉引用、术语、缩写、数字、图表引用、参考文献格式、摘要与正文的一致。
 
 - 题注与引用：`vp-verify` 的 `verify.py sweep` 对全文跑一遍；
+- 数字、措辞强度、术语：`vp-verify` 的 `verify.py consistency` 对全文跑一遍，警告逐条看；
 - 引用标记对应条目：`citations.py reconcile`；
 - 格式：Word 用 `docx_inspect.py check`；
 - 结构问题走 `vp-restructure`，语言问题走 `vp-fix`，发现的范围外问题记 `vp-issue-capture`。
@@ -41,17 +42,17 @@ python <vp-assemble 目录>/scripts/assemble.py record similarity  --evidence .v
 python <vp-assemble 目录>/scripts/assemble.py record rules       --evidence .vp/artifacts/project/l1-output.txt --by user
 ```
 
-- `numbers`：正文每个数字能追到验证记录（论断记录的证据、任务的核验记录）。目前没有自动工具，是人工核对加记录。
+- `numbers`：正文每个数字能追到验证记录（论断记录的证据、任务的核验记录）。总门里的脚本只比对摘要、结论与正文；数字对数据文件仍是人工核对加记录。
 - `rules`：项目规则里 L1（可用工具检查的条款）的检查输出。
 - 证据文件要真有内容：一份报告、命令输出、签了字的清单都行，空文件不行。
 
 然后运行总门：
 
 ```sh
-python <vp-assemble 目录>/scripts/assemble.py gate
+python <vp-assemble 目录>/scripts/assemble.py gate --text <全文的文本镜像>
 ```
 
-总门依次检查：论断记录合法，没有停在假设或候选的论断，正式论断都有用户确认；所有任务已归档（并列出降级为人工核验的检查）；引用核验门（人工确认的引用单独列出数量和清单）；AI 记录门（含每个开始写作的任务都有记录）；范围外问题都有用户决定；行政节点都完成或受阻有原因；分叉都已结案；版本恢复标出的论断和引用都已重新核验；上面五项人工记录；披露声明。**任何一项不通过就不进入下一步**。
+总门依次检查：论断记录合法，没有停在假设或候选的论断，正式论断都有用户确认；所有任务已归档（并列出降级为人工核验的检查）；引用核验门（人工确认的引用单独列出数量和清单）；AI 记录门（含每个开始写作的任务都有记录）；范围外问题都有用户决定；行政节点都完成或受阻有原因；分叉都已结案；版本恢复标出的论断和引用都已重新核验；全文一致性（`vp-verify` 的 `consistency`：摘要结论的数字对正文、摘要结论里的禁用措辞，报错即不通过，警告只给数量）；上面五项人工记录；披露声明。**任何一项不通过就不进入下一步**。
 
 通过只表示项目自己的记录齐全，不表示学校会接受。
 

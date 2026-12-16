@@ -303,6 +303,59 @@ class SweepTests(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
 
+    TEXT = (
+        "## 摘要\n\n准确率达到 87.3\\%，证明了方法有效。响应时间为 850 ms。数据集共 1,200 个问题。\n\n"
+        "## 第 1 章 绪论\n\n见第 3 章和图 4.1，2024 年提出。共 1200 个问题，使用检索增广生成。\n\n"
+        "## 第 4 章 实验\n\n准确率为 85.3%，响应时间为 0.85 秒，测试用 1000 个问题。这证明不了什么。\n\n"
+        "## 结论\n\n### 展望\n\n准确率 85.3%。\n"
+    )
+
+    def consistency(self, text=None, claims=None):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        (root / ".vp" / "state").mkdir(parents=True)
+        (root / ".vp" / "state" / "claims.json").write_text(json.dumps({"claims": claims if claims is not None else [
+            {"id": "C1", "status": "formal", "forbidden_wording": "证明；显著优于"}, {"id": "C2", "status": "discarded", "forbidden_wording": "准确率"}]}, ensure_ascii=False), encoding="utf-8")
+        (root / "m.md").write_text(text or self.TEXT, encoding="utf-8")
+        return root, lambda *a: run(VERIFY, "--root", str(root), *a)
+
+    def test_consistency_finds_the_abstract_number_and_wording(self):
+        root, sh = self.consistency()
+        r = sh("consistency", str(root / "m.md"))
+        self.assertEqual(r.returncode, 1)
+        fails = [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
+        self.assertEqual(len(fails), 2, r.stdout)          # 87.3% and 证明 in the abstract; nothing else
+        self.assertIn("87.3", fails[0])
+        self.assertIn("证明", fails[1])
+        self.assertNotIn("850", r.stdout)                  # 850 ms equals 0.85 秒
+        self.assertNotIn("1,200 个", "".join(fails))       # 1,200 equals 1200 in the body
+        warns = "".join(l for l in r.stdout.splitlines() if l.startswith("WARN"))
+        self.assertIn("个问题", warns)                      # 1200 against 1000
+        self.assertIn("证明", warns)                        # forbidden wording outside the front matter only warns
+        self.assertNotIn("C2", r.stdout)                   # a discarded claim does not count
+
+    def test_consistency_terms_and_waivers(self):
+        root, sh = self.consistency()
+        f = str(root / "m.md")
+        self.assertEqual(sh("term", "--use", "检索增强生成", "--avoid", "检索增广生成").returncode, 0)
+        out = sh("consistency", f).stdout
+        self.assertIn("检索增广生成", out)
+        keys = [l.split("[")[1].split("]")[0] for l in out.splitlines() if l.startswith("FAIL")]
+        self.assertNotEqual(sh("waive", f, keys[0], "--reason", "x").returncode, 0)             # not the user
+        self.assertNotEqual(sh("waive", f, "deadbeef", "--reason", "x", "--by", "user").returncode, 0)  # no such finding
+        for k in keys:
+            self.assertEqual(sh("waive", f, k, "--reason", "导师确认", "--by", "user").returncode, 0)
+        r = sh("consistency", f)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("2 finding(s) waived", r.stdout)
+
+    def test_consistency_clean_text_and_missing_front(self):
+        root, sh = self.consistency("## 摘要\n\n共 3 个模型，准确率 85.3%。\n\n## 实验\n\n准确率 85.3\\%。\n", [])
+        r = sh("consistency", str(root / "m.md"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        root, sh = self.consistency("## 实验\n\n准确率 85.3%。\n", [])
+        self.assertIn("no abstract or conclusion", sh("consistency", str(root / "m.md")).stdout)
+
     def sweep(self, text):
         f = Path(self.dir.name) / "t.txt"
         f.write_text(text, encoding="utf-8")

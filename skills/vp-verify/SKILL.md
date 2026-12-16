@@ -47,7 +47,13 @@ python <vp-verify 目录>/scripts/verify.py packet <任务名> [--text-file <只
 四项都要在 `checks` 里记录：`consistency`（编号、交叉引用、术语、缩写）、`citation`（全部引用）、`numbers`（正文数字对数据）、`format`（规则里 L1 的脚本检查）。每项 `pass`（附命令和输出或文件）、`fail`，或 `degraded`（脚本不可用，改人工核验，必须有证据文件和 `confirmed_by: user`）。
 
 - 一致性：`python <vp-verify 目录>/scripts/verify.py sweep <论文文本文件>` 扫图表题注与正文引用：重复题注、悬空引用报错，缺号和没被引用的只警告。Word 先用 `vp-medium-word` 的 `mirror` 取文本，LaTeX 用 `vp-medium-latex` 的 `mirror`（报出的行号是镜像里的行号）；`sweep` 只查图表题注与引用，**不查数字、单位和术语**；题注识别是按行形状猜的，警告要人看。Word 的样式与编号审计用 `vp-medium-word` 的 `audit`。
-- 引用：用 `vp-citation-check`，`gate` 通过写 `pass`，附命令和输出；脚本或网络不可用写 `degraded`。数字核对还没有专门的脚本，由主执行者逐项对数据文件，写成 `degraded` 并请用户确认，在阶段小结里写明。
+- 全文一致性：`python <vp-verify 目录>/scripts/verify.py consistency <论文文本文件>`（同样喂文本镜像）。
+  - 报错（exit 1）：摘要、结论里的数字在正文其他章节找不到同一个值（`850 ms` 与 `0.85 秒`、`1,200` 与 `1200` 算同值）；摘要、结论里出现论断记录的 `forbidden_wording`。
+  - 只警告：同一个量词加名词前面出现不同的数字（“1200 个问题”与“1000 个问题”）；正文其他位置出现禁用措辞；出现登记为不用的术语写法。警告是猜的，逐条看。
+  - 术语要先登记才查：`verify.py term --use 检索增强生成 --avoid 检索增广生成`。它不会自己发现同义写法。
+  - 用户看过某一条、确认不是问题：`verify.py waive <文件> <方括号里的键> --reason "<原因>" --by user`，之后不再报。只有用户说了才豁免。
+  - 它**不查**正文数字与数据文件是否一致，不认中文数字（“三门课”），不比较没有单位的 10 以内整数和年份。
+- 引用：用 `vp-citation-check`，`gate` 通过写 `pass`，附命令和输出；脚本或网络不可用写 `degraded`。数字：`consistency` 通过只说明摘要、结论与正文一致；正文数字对数据文件没有脚本，由主执行者逐项核对，写成 `degraded` 并请用户确认，在阶段小结里写明。
 - 格式：Word 用 `vp-medium-word` 的 `check`。
 
 ## 门禁与确认

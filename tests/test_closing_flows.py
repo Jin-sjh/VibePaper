@@ -243,8 +243,22 @@ class AssembleTests(Base):
         self.w(".vp/artifacts/project/ai-disclosure-draft.md", "语言润色。")
         self.sh(ASSEMBLE, "confirm-disclosure", "--by", "user")
         r = self.sh(ASSEMBLE, "gate")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("full-text consistency: not run", r.stdout)
+        self.w("mirror.md", "## 摘要\n\n准确率为 85.3%。\n\n## 实验\n\n准确率为 85.3%。\n")
+        r = self.sh(ASSEMBLE, "gate", "--text", "mirror.md")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("ALL GATES PASS", r.stdout)
+
+    def test_abstract_number_missing_from_body_blocks_the_gate(self):
+        self.minimal()
+        self.record_all()
+        self.w(".vp/artifacts/project/ai-disclosure-draft.md", "语言润色。")
+        self.sh(ASSEMBLE, "confirm-disclosure", "--by", "user")
+        self.w("mirror.md", "## 摘要\n\n准确率为 87.3%。\n\n## 实验\n\n准确率为 85.3%。\n")
+        r = self.sh(ASSEMBLE, "gate", "--text", "mirror.md")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("full-text consistency: 1 finding", r.stdout)
 
     def test_each_blocker_is_reported(self):
         self.minimal()

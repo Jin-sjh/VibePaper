@@ -28,7 +28,7 @@ python <vp-fix 目录>/scripts/fixcheck.py invariants <改前文本> <改后文�
 
 - **硬检查，任何一项变化即不通过**（exit 1）：数字连同单位、引用标记和键（`[3]`、`\cite{}`、作者年份）、交叉引用（图、表、公式、`\ref`）、列出的术语的出现次数。不通过就撤回或重改，不放行。
 - 一次任务里既改数字又润色时分两步：先改数字存一份中间稿，再对中间稿和终稿运行 `invariants`，否则有意改的数字会让它报错。
-- `invariants` 只比较这次改动的前后，查不出原来就有的问题：润色前先看这一段是否含论断记录里的 `forbidden_wording`，有就不润色那一处，交给用户决定。
+- `invariants` 只比较这次改动的前后，查不出原来就有的问题：润色前先看这一段是否含论断记录里的 `forbidden_wording`（`vp-verify` 的 `consistency` 会列出），有就不润色那一处，交给用户决定。
 - **软检查，不阻断**：情态词和报告动词（may、suggests、shows、可能、表明、证明、显著……）有增减时打印 `SOFT`。出现 `SOFT` 就把这处改动转成判断类：由主执行者和用户看论断强度有没有变，用 `forbidden_wording` 对照（`vp-claims`）。词表可用 `--modals` 追加。
 - 脚本通过只说明这些**被计数的项目**没变，不说明意思没变。改动范围限于所指的段或节，不顺手改别处。
 - 先判断这一节该做什么：节本身不对（该有的论证没有、位置不对）就不要润色，转判断类或结构重组。
@@ -36,7 +36,7 @@ python <vp-fix 目录>/scripts/fixcheck.py invariants <改前文本> <改后文�
 
 ## 最小验证与波及范围
 
-- 机械类：重跑对应检查（`vp-medium-word` 的 `audit`、`check`，`vp-verify` 的 `sweep`，`vp-citation-check` 的 `reconcile`）。
+- 机械类：重跑对应检查（`vp-medium-word` 的 `audit`、`check`，`vp-verify` 的 `sweep` 和 `consistency`，`vp-citation-check` 的 `reconcile`）。
 - 改一处术语或编号，全文搜同一个词、同一个编号，改全或说明为什么不改。
 - 改一条引用，用 `vp-citation-check` 重查这一条。
 - Word 是只读载体，不自动写回：把改动写成逐项的修改单（位置、改前、改后），由用户在 Word 里用修订模式改，改完再用脚本检查新文件。

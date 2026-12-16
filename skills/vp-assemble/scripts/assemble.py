@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Final integrity gate for the closing stage: one command that runs every gate the project already has.
 
-  assemble.py gate                        run all of the gates below, one line each; exit 1 if any fails
+  assemble.py gate [--text FILE]          run all of the gates below, one line each; exit 1 if any fails
   assemble.py record NAME --evidence FILE --by user [--note TEXT]
         record a check that has no script: consistency, format, numbers, similarity, rules
   assemble.py confirm-disclosure --by user   record that the user reviewed and adopted the AI disclosure statement
@@ -27,7 +27,7 @@ SKILLS = HERE.parent.parent
 MANUAL = {
     "consistency": "full-text consistency sweep (numbering, cross-references, terms, abbreviations, abstract against body)",
     "format": "format check against the school template (docx_inspect.py check, or the LaTeX build)",
-    "numbers": "every number in the body traced to a verification record",
+    "numbers": "every number in the body traced to a verification record (the script only compares the abstract and conclusion with the body)",
     "similarity": "the school's similarity report, fetched by the user, and what was done with it",
     "rules": "the L1 checks of the project rules all pass",
 }
@@ -64,7 +64,7 @@ def last_line(text, n=3):
     return " | ".join(lines[:n]) if lines else ""
 
 
-def gate_lines(root):
+def gate_lines(root, mirror=None):
     root = Path(root)
     out = []
 
@@ -126,6 +126,16 @@ def gate_lines(root):
     # 6c versions: anything a restore flagged for re-verification
     code, text = run("vp-version/scripts/version.py", "gate", root=root)
     add(code == 0, "nothing flagged by a version restore is still waiting for re-verification" if code == 0 else f"versions: {last_line(text, 4) or 'failed'}")
+    # 6d full-text consistency: numbers of the abstract and conclusion, forbidden wording
+    if not mirror:
+        add(False, "full-text consistency: not run (pass --text FILE, the text mirror of the whole thesis)")
+    elif not (root / mirror).is_file():
+        add(False, f"full-text consistency: {mirror} not found")
+    else:
+        code, out_text = run("vp-verify/scripts/verify.py", "consistency", str(mirror), root=root)
+        fails = [l for l in out_text.splitlines() if l.startswith("FAIL")]
+        warns = sum(1 for l in out_text.splitlines() if l.startswith("WARN"))
+        add(code == 0, f"full-text consistency passes ({warns} warning(s) to read: verify.py consistency {mirror})" if code == 0 else f"full-text consistency: {len(fails)} finding(s), first: {fails[0][:160] if fails else last_line(out_text)}")
     # 7 manual checks and disclosure
     state = load_state(root)
     for name, what in MANUAL.items():
@@ -143,7 +153,7 @@ def gate_lines(root):
 
 
 def cmd_gate(args):
-    results = gate_lines(args.root)
+    results = gate_lines(args.root, args.text)
     for ok, message in results:
         print(("PASS " if ok else "FAIL ") + message)
     bad = sum(1 for ok, _ in results if not ok)
@@ -195,7 +205,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=".")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("gate").set_defaults(fn=cmd_gate)
+    p = sub.add_parser("gate"); p.add_argument("--text"); p.set_defaults(fn=cmd_gate)
     p = sub.add_parser("record"); p.add_argument("name"); p.add_argument("--evidence", required=True); p.add_argument("--by"); p.add_argument("--note"); p.set_defaults(fn=cmd_record)
     p = sub.add_parser("confirm-disclosure"); p.add_argument("--by"); p.set_defaults(fn=cmd_disclosure)
     sub.add_parser("status").set_defaults(fn=cmd_status)

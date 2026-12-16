@@ -24,8 +24,8 @@ description: 完成前验证：说出“完成”“通过”“已核验”“�
 | 正文和文献表对上了 | `reconcile` 的输出 | 新加的那几条查过了 |
 | 润色没改意思 | `vp-fix` 的 `invariants` 通过且没有 `SOFT`；有 `SOFT` 的逐处交给用户看过 | 只换了说法，意思没动 |
 | 图表编号和引用对得上 | `vp-verify` 的 `sweep` 在改后的全文上运行（LaTeX 另有 `vp-medium-latex` 的 `labels`） | 改到的那几处核对过 |
-| 正文数字、单位、术语全文一致 | 没有脚本：全文搜索每个数字和术语，逐项对数据文件，写“人工核对”并列出核对了哪些 | `sweep` 通过；`invariants` 通过 |
-| 没有超出允许强度的措辞 | 在全文里搜论断记录每条 `forbidden_wording`，没有命中 | `invariants` 通过（它只比较改动前后，原来就有的查不出） |
+| 摘要、结论的数字与正文一致，没有超出允许强度的措辞 | `vp-verify` 的 `consistency` 在改后的全文上通过，警告逐条读过 | `sweep` 通过；`invariants` 通过（它只比较改动前后，原来就有的查不出） |
+| 正文数字与数据一致 | 没有脚本：逐项对数据文件，写“人工核对”并列出核对了哪些 | `consistency` 通过（它不看数据文件） |
 | 格式符合学校要求 | 入库规则清单里能用脚本查的条目逐条有结果（Word 用 `vp-medium-word` 的 `check`）；版面项由用户在 Word 或 PDF 里目视确认 | 用的是学校模板 |
 | 能编译 | `vp-medium-latex` 的 `compile` 本轮退出码 0 | 上次编译过；只改了文字 |
 | 任务做完了 | `tasks.md` 每项打勾且 `verification.md` 各有一行，对应阶段的 `gate` 通过 | 主要的都做了 |

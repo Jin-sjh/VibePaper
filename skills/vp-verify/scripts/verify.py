@@ -5,6 +5,9 @@
   verify.py gate NAME                        check verdicts.json against the task, one line per check, exit 1 on failure
   verify.py confirm NAME --by user           run the gate, then record the user's confirmation of stage 5 in task.json
   verify.py sweep FILE                       text-level scan of figure and table labels (captions vs. references)
+  verify.py consistency FILE                 numbers of the abstract and conclusion against the body, forbidden wording, listed terms
+  verify.py waive FILE KEY --reason TEXT --by user   the user says a consistency finding is not a problem
+  verify.py term --use X --avoid Y[,Z]       list forms of a term that must not be written
 
 Run from the project root, or pass --root. Standard library only. The verdict model
 (claim extraction, a verifier that never sees the draft, severity tiers HIGH/MED/LOW/EXPLAINED,
@@ -17,6 +20,7 @@ design.md, tasks.md or the claim history, so the verifier cannot see the draftin
 Starting a separate agent or session is the caller's job; this script cannot check that it happened.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -293,6 +297,194 @@ def cmd_sweep(args):
     return 1 if problems else 0
 
 
+# --- full-text consistency: numbers, wording strength, terms -------------------------------------
+
+FRONT = re.compile(r"摘\s*要|abstract|结\s*论|总结|conclusion", re.I)
+NUMBER = re.compile(
+    r"(?<![\w.\-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*"
+    r"(\\?%|％|‰|ms\b|毫秒|秒|s\b|分钟|min\b|小时|h\b|万|千|亿|[kK]\b)?"
+)
+TIME = {"ms": 0.001, "毫秒": 0.001, "秒": 1, "s": 1, "分钟": 60, "min": 60, "小时": 3600, "h": 3600}
+SCALE = {"万": 1e4, "千": 1e3, "亿": 1e8, "k": 1e3, "K": 1e3}
+POINTER_BEFORE = re.compile(r"(?:第|图|表|式|公式|算法|Figure|Fig\.|Table|Eq\.|Section|Chapter)\s*$", re.I)
+POINTER_AFTER = re.compile(r"^\s*(?:章|节|部分|年|月|日|届|级|版)")
+COUNTED = re.compile(
+    r"(?<![\w.\-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(万|千)?\s*"
+    r"(个|条|道|篇|名|位|门|组|类|种|项|次|轮|张|份|台|所|本|套|层|步|维)([一-鿿]{1,6})"
+)
+NOUN_STOP = "的和与及或在中上下是为了都各每共其从对将被把后前内外时等则而并且也均有"
+SENTENCE = re.compile(r"[^。！？!?\n]+")
+
+
+def sections(text):
+    """(heading, is_front, [(line_number, line)]) per '#' section. A subsection of the abstract or conclusion is front too."""
+    out, title, front, front_level, lines = [], "", False, 0, []
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith("%"):  # mirror comments and %%FILE markers
+            continue
+        m = re.match(r"^(#{1,6})\s+(.*)", line)
+        if not m:
+            lines.append((number, line))
+            continue
+        if lines:
+            out.append((title, front, lines))
+        level, title, lines = len(m.group(1)), m.group(2).strip(), []
+        if FRONT.search(title):
+            front, front_level = True, level
+        elif not (front and level > front_level):
+            front = False
+    if lines:
+        out.append((title, front, lines))
+    return out
+
+
+def quantities(line):
+    """Numbers worth comparing in a line: (raw, dimension, value). Pointers (第 3 章, 图 4.1, 2024 年) are left out."""
+    found = []
+    for m in NUMBER.finditer(line):
+        if POINTER_BEFORE.search(line[:m.start()]) or POINTER_AFTER.match(line[m.end():]):
+            continue
+        value = float(m.group(1).replace(",", "") + (m.group(2) or ""))
+        unit = (m.group(3) or "").lstrip("\\")
+        if unit in ("%", "％"):
+            dim = "percent"
+        elif unit == "‰":
+            dim, value = "percent", value / 10
+        elif unit in TIME:
+            dim, value = "time", value * TIME[unit]
+        else:
+            dim, value = "plain", value * SCALE.get(unit, 1)
+            if not unit and not m.group(2) and (value <= 10 or 1900 <= value <= 2100):
+                continue  # small bare integers and years say too little to compare
+        found.append((m.group(0).strip(), dim, value))
+    return found
+
+
+def same(a, b):
+    return abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1)
+
+
+def finding_key(*parts):
+    return hashlib.sha1("|".join(str(p) for p in parts).encode("utf-8")).hexdigest()[:8]
+
+
+def split_wording(value):
+    items = value if isinstance(value, list) else re.split(r"[；;，,、\n]", value or "")
+    return [i.strip() for i in items if i and i.strip()]
+
+
+def consistency(text, claims=(), terms=()):
+    """Findings as (level, key, message). FAIL: a front-matter number the body does not carry; forbidden
+    wording in the abstract or conclusion. WARN: the same counted noun with different numbers; forbidden
+    wording elsewhere; a term written in a form the user listed as not to use."""
+    out = []
+    secs = sections(text)
+    body = [q for _, front, lines in secs if not front for _, line in lines for q in quantities(line)]
+    has_front = any(front for _, front, _ in secs)
+    if not has_front:
+        out.append(("WARN", finding_key("nofront"), "no abstract or conclusion heading was found: the front-matter number check did not run"))
+    seen = set()
+    for title, front, lines in secs:
+        if not front:
+            continue
+        for number, line in lines:
+            for raw, dim, value in quantities(line):
+                if any(d == dim and same(value, v) for _, d, v in body) or (dim, round(value, 9)) in seen:
+                    continue
+                seen.add((dim, round(value, 9)))
+                out.append(("FAIL", finding_key("num", dim, round(value, 9)), f"line {number} ({title}): {raw} is not found in the body with the same value"))
+    counted = {}
+    for _, _, lines in secs:
+        for number, line in lines:
+            for m in COUNTED.finditer(line):
+                noun = re.split(f"[{NOUN_STOP}]", m.group(5))[0][:2]
+                if not noun:
+                    continue
+                value = float(m.group(1).replace(",", "") + (m.group(2) or "")) * SCALE.get(m.group(3) or "", 1)
+                counted.setdefault(m.group(4) + noun, {}).setdefault(value, []).append(number)
+    for noun, values in sorted(counted.items()):
+        if len(values) > 1:
+            shown = "; ".join(f"{v:g} (line {', '.join(map(str, ls[:3]))})" for v, ls in sorted(values.items()))
+            out.append(("WARN", finding_key("count", noun, sorted(values)), f"different numbers before “{noun}”: {shown}"))
+    wording = [(c.get("id", "?"), w) for c in claims if c.get("status") != "discarded" for w in split_wording(c.get("forbidden_wording"))]
+    avoid = [(t.get("use", ""), a) for t in terms for a in t.get("avoid", [])]
+    for title, front, lines in secs:
+        for number, line in lines:
+            for sentence in SENTENCE.findall(line):
+                for cid, phrase in wording:
+                    if phrase in sentence:
+                        level = "FAIL" if front else "WARN"
+                        out.append((level, finding_key("word", phrase, sentence.strip()), f"line {number} ({title or 'no heading'}): “{phrase}” is forbidden wording of claim {cid}: {sentence.strip()[:60]}"))
+                for use, phrase in avoid:
+                    if phrase in sentence:
+                        out.append(("WARN", finding_key("term", phrase, sentence.strip()), f"line {number}: “{phrase}” is listed as not to use (write “{use}”)"))
+    return out
+
+
+def save_json(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def consistency_file(root):
+    return Path(root) / ".vp" / "state" / "consistency.json"
+
+
+def run_consistency(args):
+    path = Path(args.file)
+    if not path.exists():
+        raise SystemExit(f"error: {path} not found")
+    state = load_json(consistency_file(args.root), {}) or {}
+    claims = (load_json(Path(args.root) / ".vp" / "state" / "claims.json", {}) or {}).get("claims", [])
+    text = path.read_text(encoding="utf-8", errors="replace").replace("\\%", "%")
+    return consistency(text, claims, state.get("terms", [])), state
+
+
+def cmd_consistency(args):
+    findings, state = run_consistency(args)
+    waived = state.get("waivers", {})
+    fails = 0
+    for level, key, message in findings:
+        if key in waived:
+            continue
+        fails += level == "FAIL"
+        print(f"{level} [{key}] {message}")
+    skipped = sum(1 for _, key, _ in findings if key in waived)
+    if skipped:
+        print(f"INFO {skipped} finding(s) waived by the user are not shown (.vp/state/consistency.json)")
+    if not fails:
+        print("ok: every number in the abstract and conclusion is in the body, and no forbidden wording sits there. Numbers are not checked against data files, and WARN lines are guesses to read.")
+    return 1 if fails else 0
+
+
+def cmd_waive(args):
+    if args.by != "user":
+        raise SystemExit("error: waive with --by user, after the user has looked at the finding and said it is not a problem")
+    findings, state = run_consistency(args)
+    match = [f for f in findings if f[1] == args.key]
+    if not match:
+        raise SystemExit(f"error: no finding with key {args.key} in {args.file}")
+    state.setdefault("waivers", {})[args.key] = {"what": match[0][2], "reason": args.reason, "by": "user", "on": str(date.today())}
+    save_json(consistency_file(args.root), state)
+    print(f"waived {args.key}")
+    return 0
+
+
+def cmd_term(args):
+    state = load_json(consistency_file(args.root), {}) or {}
+    avoid = [a.strip() for a in args.avoid.split(",") if a.strip()]
+    if not avoid or args.use in avoid:
+        raise SystemExit("error: --avoid needs at least one form that differs from --use")
+    terms = [t for t in state.get("terms", []) if t.get("use") != args.use]
+    terms.append({"use": args.use, "avoid": avoid})
+    state["terms"] = terms
+    save_json(consistency_file(args.root), state)
+    print(f"term recorded: write “{args.use}”, not {avoid}")
+    return 0
+
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=".")
@@ -311,6 +503,19 @@ def main(argv=None):
     p = sub.add_parser("sweep")
     p.add_argument("file")
     p.set_defaults(fn=cmd_sweep)
+    p = sub.add_parser("consistency")
+    p.add_argument("file")
+    p.set_defaults(fn=cmd_consistency)
+    p = sub.add_parser("waive")
+    p.add_argument("file")
+    p.add_argument("key")
+    p.add_argument("--reason", required=True)
+    p.add_argument("--by")
+    p.set_defaults(fn=cmd_waive)
+    p = sub.add_parser("term")
+    p.add_argument("--use", required=True)
+    p.add_argument("--avoid", required=True)
+    p.set_defaults(fn=cmd_term)
     args = parser.parse_args(argv)
     return args.fn(args)
 
