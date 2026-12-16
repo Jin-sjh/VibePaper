@@ -97,7 +97,7 @@ zyhsechub 的批注提取脚本没有读，`comments` 是自己的实现；该�
 
 | 来源 | 固定提交 | 许可证 | 读过的文件 | 借鉴的做法 | 落在哪里 |
 |---|---|---|---|---|---|
-| obra/superpowers（Copyright (c) 2025 Jesse Vincent） | `22f0b463e7a5e579904dd6211a520321035526f7`（经代码版 VibeRigor 收录的版本） | MIT | `skills/brainstorming/SKILL.md`、`builder-check-prompt.md` | 动手前先读现状、先问为什么；方案单独摆出来由用户选；成文后交给没参与对话的读者冷读，问题分三类处理；确认之前不动笔；试写单独标记 | `skills/vp-brainstorming/SKILL.md`。方案的比较项（证据、牵动、L4）、与 `vp-fix`、`vp-grilling`、`vp-alternatives` 的分流、产物位置是本仓库自己的 |
+| obra/superpowers（Copyright (c) 2025 Jesse Vincent） | `22f0b463e7a5e579904dd6211a520321035526f7`（经代码版 VibeRigor 收录的版本） | MIT | `skills/brainstorming/SKILL.md`、`builder-check-prompt.md` | 动手前先读现状、先问为什么；方案单独摆出来由用户选；成文后交给没参与对话的读者冷读，问题分三类处理；确认之前不动笔；样段单独标记 | `skills/vp-brainstorming/SKILL.md`。方案的比较项（证据、牵动、L4）、与 `vp-fix`、`vp-grilling`、`vp-alternatives` 的分流、产物位置是本仓库自己的 |
 | obra/superpowers | 同上 | MIT | `skills/verification-before-completion/SKILL.md` | 说之前先点名检查、本轮运行、读完输出；“说法、证据、不算数的”三栏对照的形式；转述他人结果前自己核对 | `skills/vp-verification-before-completion/SKILL.md`。表中各行、脚本边界、降级的写法是本仓库自己的 |
 | mattpocock/skills（Copyright (c) 2026 Matt Pocock） | `fe3b143d813e0d9f0b22531e4e4c5f239745d643`（经代码版 VibeRigor 收录的版本） | MIT | `skills/productivity/grilling/SKILL.md` | 把待定的事看成决策树，每轮问完前提已定的全部问题，每题带推荐答案，事实由 Agent 自己查 | `skills/vp-grilling/SKILL.md`。事实、决定、外部决定三分和“待导师确认”是本仓库自己的 |
 
