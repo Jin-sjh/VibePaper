@@ -239,7 +239,7 @@ def cmd_confirm(args):
     return 0
 
 
-LABEL = re.compile(r"(?:(图|表)\s*(\d+(?:[-.．]\d+)*)|\b(Figure|Fig\.|Table)\s*(\d+(?:[-.]\d+)*))")
+LABEL = re.compile(r"(?:(图表|图|表)\s*(\d+(?:[-.．]\d+)*)|\b(Figure|Fig\.|Table)\s*(\d+(?:[-.]\d+)*))")
 
 
 def label_key(match):
@@ -253,7 +253,7 @@ def sweep(text):
     for number, line in enumerate(text.splitlines(), 1):
         stripped = line.strip().lstrip("*# ")
         m = LABEL.match(stripped)
-        is_caption = bool(m) and len(stripped) <= 100 and not re.search(r"[。；;]$", stripped) and not re.match(r"^(?:图|表|Figure|Fig\.|Table)\s*\d[\d.\-．]*\s*(?:中|所示|显示|给出|列出|是|为|shows|presents|lists)", stripped)
+        is_caption = bool(m) and len(stripped) <= 100 and not re.search(r"[。；;]$", stripped) and not re.match(r"^(?:图表|图|表|Figure|Fig\.|Table)\s*\d[\d.\-．]*\s*(?:中|所示|显示|给出|列出|是|为|shows|presents|lists)", stripped)
         if is_caption:
             captions.setdefault(label_key(m), []).append(number)
             rest = stripped[m.end():]

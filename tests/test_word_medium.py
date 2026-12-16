@@ -17,6 +17,7 @@ STYLES = f"""<w:styles {NS}>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:line="360" w:lineRule="auto"/><w:ind w:firstLineChars="200"/></w:pPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:sz w:val="32"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:sz w:val="28"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/></w:style>
 </w:styles>"""
 
 BODY_TEXT = "这是一段足够长的正文内容，用来作为正文段落参与格式检查。"
@@ -59,6 +60,21 @@ class WordMediumTests(unittest.TestCase):
         done = run(INSPECT, *map(str, args))
         self.assertIn(done.returncode, (0, 1), done.stderr)
         return json.loads(done.stdout)
+
+    def test_handtyped_heading_and_second_run_formatting_are_flagged(self):
+        direct = '<w:p><w:r><w:t>前半句用样式。</w:t></w:r><w:r><w:rPr><w:sz w:val="26"/></w:rPr><w:t>后半句字号被手改。</w:t></w:r></w:p>'
+        toc = p("3.3 目录里的行\t5", "TOC1")
+        make_docx(self.docx, extra_body=p("3.2 融合检索") + direct + toc)
+        flags = self.out("audit", self.docx)["flags"]
+        self.assertEqual([x["text"] for x in flags["heading_like_body"]], ["3.2 融合检索"])  # not the TOC line, not a long sentence
+        self.assertTrue(any("前半句" in x["text"] for x in flags["direct_run_formatting"]))
+
+    def test_builtin_mirror_leaves_out_toc_lines_and_says_so(self):
+        make_docx(self.docx, extra_body=p("摘要\t1", "TOC1"))
+        out = self.tmp / "m.md"
+        info = self.out("mirror", self.docx, "--out", out, "--builtin")
+        self.assertNotIn("摘要\t1", out.read_text(encoding="utf-8"))
+        self.assertIn("table-of-contents", info["warning"])
 
     def test_outline_levels_and_lengths(self):
         rows = self.out("outline", self.docx)["headings"]

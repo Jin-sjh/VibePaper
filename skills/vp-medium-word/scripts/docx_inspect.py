@@ -330,8 +330,12 @@ FLAG_TEXT = {
     "heading_double_numbering": "Heading is auto-numbered by its style AND its text starts with a number; shows twice or drifts.",
     "ref_field_multi_result": "A REF field result holds several runs; stale or duplicated cross-reference text is likely.",
     "empty_paragraph_spacing": "Two or more consecutive empty paragraphs used as spacing; page layout is fragile.",
+    "heading_like_body": "A short paragraph that starts like a numbered heading (3.2 ..., 第三章 ...) but has no heading style; it is missing from the outline and the table of contents.",
     "direct_run_formatting": "Body paragraphs with direct font or size on runs differing from the style; the style does not control the look.",
 }
+
+
+HEADING_LIKE = re.compile(r"^(?:第\s*[一二三四五六七八九十百\d]+\s*[章节]|\d+(?:\.\d+){1,3}\s+\S)")
 
 
 def cmd_audit(doc):
@@ -355,9 +359,14 @@ def cmd_audit(doc):
             empty_run = 0
         if para["text"].strip() and not para["level"]:
             style_size, style_font = doc.resolve(para["style_id"], "size"), doc.resolve(para["style_id"], "font_ea")
-            rp = para["run_props"][0] if para["run_props"] else {}
-            if (rp.get("size") not in (None, style_size)) or (rp.get("font_ea") not in (None, style_font)):
-                flags["direct_run_formatting"].append(label)
+            style_ascii = doc.resolve(para["style_id"], "font_ascii")
+            for rp in para["run_props"]:  # every run: a paragraph often starts with an untouched one
+                if (rp.get("size") not in (None, style_size)) or (rp.get("font_ea") not in (None, style_font)) or (rp.get("font_ascii") not in (None, style_ascii)):
+                    flags["direct_run_formatting"].append(label)
+                    break
+            text = para["text"].strip()
+            if not para["in_table"] and not re.match(r"(?i)toc\s*\d|目录\s*\d", para["style_name"] or "") and len(text) <= 40 and HEADING_LIKE.match(text) and not re.search(r"[。；;，,：:]$", text):
+                flags["heading_like_body"].append(label)
     # REF fields with more than one result run
     for p in doc.body.iter(q("p")):
         state, runs = None, 0
@@ -390,13 +399,23 @@ def cmd_mirror(doc, out, builtin=False):
                               capture_output=True, text=True, encoding="utf-8")
         if done.returncode == 0:
             return {"mirror": str(out), "engine": "pandoc", "warning": "Read-only. See references/pandoc-loss.md for what it drops."}
-    lines = []
+    lines, toc = [], 0
     for para in doc.paragraphs(True):
         t = para["text"].strip()
-        if t:
-            lines.append(("#" * para["level"] + " " + t) if para["level"] else t)
+        if not t:
+            continue
+        if re.match(r"(?i)toc\s*\d|目录\s*\d", para["style_name"] or ""):  # entries of the table of contents repeat the headings
+            toc += 1
+            continue
+        lines.append(("#" * para["level"] + " " + t) if para["level"] else t)
     out.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
-    return {"mirror": str(out), "engine": "builtin", "warning": "Plain text and headings only: tables, equations, notes and text boxes are not mirrored. Read-only."}
+    fields = cmd_fields(doc)
+    warning = "Plain text and headings only. Table cells come out one per line; equations, notes and text boxes are dropped. Read-only."
+    if toc:
+        warning += f" {toc} table-of-contents line(s) left out."
+    if fields.get("tracked_insertions") or fields.get("tracked_deletions"):
+        warning += f" Tracked changes are flattened: {fields.get('tracked_insertions', 0)} insertion(s) read as accepted, {fields.get('tracked_deletions', 0)} deletion(s) dropped."
+    return {"mirror": str(out), "engine": "builtin", "warning": warning}
 
 
 def sha256(path):

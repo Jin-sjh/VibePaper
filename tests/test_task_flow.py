@@ -356,6 +356,10 @@ class SweepTests(unittest.TestCase):
         root, sh = self.consistency("## 实验\n\n准确率 85.3%。\n", [])
         self.assertIn("no abstract or conclusion", sh("consistency", str(root / "m.md")).stdout)
 
+    def test_sweep_reads_the_chinese_word_caption_label(self):
+        r = self.sweep("见图表 1。\n图表 1 系统整体框架\n")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
     def sweep(self, text):
         f = Path(self.dir.name) / "t.txt"
         f.write_text(text, encoding="utf-8")
