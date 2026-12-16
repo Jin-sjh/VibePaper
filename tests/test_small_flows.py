@@ -96,6 +96,11 @@ class FixTests(Base):
         self.assertEqual(self.check("延迟降低 20%。", "延迟降低 25%。").returncode, 1)
         self.assertEqual(self.check("Latency is 35 mm.", "Latency is 35 cm.").returncode, 1)
 
+    def test_latex_escaped_percent_keeps_its_unit(self):
+        r = self.check("准确率达到 87.3\\%。", "准确率达到 85.3\\%。")
+        self.assertIn("removed ['87.3%']", r.stdout)
+        self.assertEqual(self.check("准确率达到 87.3\\%。", "准确率为 87.3%。").returncode, 0)
+
     def test_changed_citation_or_xref_fails(self):
         self.assertIn("citation marker", self.check("as shown in [3].", "as shown in [4].").stdout)
         self.assertIn("cross-reference", self.check("see Figure 2.", "see Figure 3.").stdout)
@@ -132,6 +137,13 @@ class RestructureTests(Base):
         self.assertIn("整体框架", out)
         self.assertNotIn("label", out)
         self.assertIn("融合 \\textbf{检索}", out)
+
+    def test_check_plan_reads_several_files_in_order(self):
+        self.w("plan.json", json.dumps({"headings": ["1 绪论", "2 方法"]}, ensure_ascii=False))
+        self.w("c1.md", "# 1 绪论\n\n甲。\n")
+        self.w("c2.md", "# 2 方法\n\n乙。\n")
+        self.assertEqual(self.sh(RES, "check-plan", "plan.json", "c1.md", "c2.md").returncode, 0)
+        self.assertEqual(self.sh(RES, "check-plan", "plan.json", "c2.md", "c1.md").returncode, 1)
 
     def test_headings_listing(self):
         self.w("d.md", self.DOC)

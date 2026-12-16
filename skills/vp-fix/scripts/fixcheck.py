@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 UNITS = r"%|％|‰|°C|°|ms|μs|us|s|min|h|kg|g|mg|km|m|cm|mm|nm|μm|Hz|kHz|MHz|GHz|dB|V|mV|A|mA|W|kW|J|N|Pa|kPa|MPa|MB|GB|KB|TB|K|×|个|次|年|月|日|倍|项|种|条|组|例|篇|章|节|页|元|米|克|秒|分|人"
-NUMBER = re.compile(rf"(?<![\w.])[-+−]?\d+(?:[.,]\d+)*(?:\s?(?:{UNITS})(?![A-Za-z]))?")
+NUMBER = re.compile(rf"(?<![\w.])[-+−]?\d+(?:[.,]\d+)*(?:\s?\\?(?:{UNITS})(?![A-Za-z]))?")
 CITE = [re.compile(r"[\[［]\s*\d+(?:\s*[-–—,，、]\s*\d+)*\s*[\]］]"), re.compile(r"\\cite[a-z]*\*?(?:\[[^\]]*\])*\{[^}]*\}"),
         re.compile(r"\([A-Z][A-Za-z\-]+(?: et al\.| and [A-Z][A-Za-z\-]+| & [A-Z][A-Za-z\-]+)?,? \d{4}[a-z]?\)"), re.compile(r"（[^（）]{1,20}[，,]\s?\d{4}[a-z]?）")]
 XREF = [re.compile(r"(?:图|表|公式|式)\s*[（(]?\s*\d+(?:[-.．]\d+)*\s*[）)]?"), re.compile(r"\b(?:Figure|Fig\.|Table|Eq\.|Equation)\s*\(?\d+(?:[-.]\d+)*\)?"),
@@ -45,7 +45,7 @@ def collect(text, patterns):
 def numbers(text):
     found = Counter()
     for m in NUMBER.finditer(text):
-        found[re.sub(r"\s+", "", m.group(0)).replace("−", "-").replace("％", "%")] += 1
+        found[re.sub(r"\s+", "", m.group(0)).replace("−", "-").replace("％", "%").replace("\\", "")] += 1
     return found
 
 

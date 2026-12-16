@@ -35,6 +35,15 @@ class ManifestTests(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
+    def test_progress_flags_a_record_behind_the_artifacts(self):
+        (self.cwd / ".vp" / "state").mkdir()
+        (self.cwd / ".vp" / "state" / "workflow-state.md").write_text("接入完成，待前置阶段\n", encoding="utf-8")
+        self.assertEqual(run(MANIFEST, "progress", cwd=self.cwd).returncode, 0)
+        (self.cwd / ".vp" / "state" / "claims.json").write_text("{}", encoding="utf-8")
+        out = run(MANIFEST, "progress", cwd=self.cwd)
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("MISMATCH", out.stdout)
+
     def test_record_verify_changed_missing(self):
         self.assertEqual(run(MANIFEST, "record", "a.md", cwd=self.cwd).returncode, 0)
         self.assertEqual(run(MANIFEST, "verify", cwd=self.cwd).returncode, 0)

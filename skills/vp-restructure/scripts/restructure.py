@@ -2,7 +2,7 @@
 """Chapter and section restructuring checks.
 
   restructure.py headings FILE                     list headings from a text file (Markdown #, LaTeX \\section, or numbered lines)
-  restructure.py check-plan PLAN.json FILE         does FILE's heading order match the outline the user confirmed?
+  restructure.py check-plan PLAN.json FILE...      does the heading order of the FILE(s), read in the given order, match the outline the user confirmed?
   restructure.py paragraphs BEFORE AFTER           a pure move must keep every paragraph exactly once
   restructure.py gate DIR                          the restructure record in DIR is complete
 
@@ -11,7 +11,7 @@ plan.json: {"name": "...", "backup": "path or commit", "changes_claims": false,
             "headings": ["1 绪论", "2 文献综述", ...], "confirmed_by": "user", "confirmed_on": "2026-12-07"}
 
 Standard library only. FILE is plain text: for Word use vp-medium-word's mirror (or the outline command),
-for LaTeX the .tex itself. Matching ignores heading numbers. Moving paragraphs is judged by exact text
+for LaTeX the .tex itself, or the mirror (a thesis in several .tex files: give the chapters in order, or the mirror). Matching ignores heading numbers. Moving paragraphs is judged by exact text
 after whitespace is collapsed, so an edit during the move shows up as a removed plus an added paragraph.
 The method (reverse outline, one paragraph one message) follows re-paper-writing reverse-outline-flow-check (MIT),
 widened from paragraphs to chapters; the checks are ours. See THIRD_PARTY_NOTICES.md.
@@ -107,7 +107,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("headings"); s.add_argument("file")
-    s = sub.add_parser("check-plan"); s.add_argument("plan"); s.add_argument("file")
+    s = sub.add_parser("check-plan"); s.add_argument("plan"); s.add_argument("file", nargs="+")
     s = sub.add_parser("paragraphs"); s.add_argument("before"); s.add_argument("after")
     s = sub.add_parser("gate"); s.add_argument("dir")
     a = p.parse_args(argv)
@@ -116,7 +116,7 @@ def main(argv=None):
             print("  " * (level - 1) + title)
         return 0
     if a.cmd == "check-plan":
-        problems = check_plan(json.loads(Path(a.plan).read_text(encoding="utf-8")), Path(a.file).read_text(encoding="utf-8", errors="replace"))
+        problems = check_plan(json.loads(Path(a.plan).read_text(encoding="utf-8")), "\n\n".join(Path(f).read_text(encoding="utf-8", errors="replace") for f in a.file))
         for q in problems:
             print("FAIL " + q)
         if not problems:

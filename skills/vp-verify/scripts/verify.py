@@ -74,10 +74,10 @@ def build_packet(root, name, excerpt):
         "",
         "1. 证据是否支撑这条论断（supported：yes / partial / no / cannot-verify）。",
         "2. 论文里的措辞是否超出“允许措辞”所对应的强度（wording_exceeds：true / false）。",
-        "3. 严重度（tier）：HIGH = 来源不存在或与论断直接矛盾；MED = 暂时取不到来源（超时、只读到一部分）；LOW = 来源确实无法访问；EXPLAINED = 已有具体且可辩护的替代解释；none = 无问题。",
+        "3. 严重度（tier）：HIGH = 来源不存在或与论断直接矛盾；MED = 暂时取不到来源（超时、只读到一部分）；LOW = 来源确实无法访问；EXPLAINED = 已有具体且可辩护的替代解释；none = 无问题。来源取到了但内容不足以支撑论断时，supported 写 partial 或 no，不写 cannot-verify。",
         "4. 每条给出证据：原文引文、页码或链接。读不到来源时回答 cannot-verify 并说明原因，不要猜。",
         "",
-        "如果要你重新推导的数值已经写在某个文件里能直接读到，说明这一点并回答 cannot-verify，不要把读回答案当作核验。",
+        "如果论断里的数值就写在你读到的某个文件里，你能做的只是读回它，不是重新推导：supported 写 cannot-verify，并说明“只读回了文件里的值”，不要把读回当作核验。",
         "",
         "## 论断",
         "",
@@ -107,7 +107,7 @@ def build_packet(root, name, excerpt):
         lines.append("")
     if excerpt:
         lines += ["## 论文里的相关表述", "", "只含主执行者摘出的、陈述上述论断的句子：", "", excerpt.strip(), ""]
-    lines += ["## 返回格式", "", "把结果写成与 `verdicts.json` 的 `claims` 和 `findings` 对应的条目：id、supported、wording_exceeds、tier、evidence。", ""]
+    lines += ["## 返回格式", "", "每条论断或意见一个条目，只写这五项：id、supported、wording_exceeds、tier、evidence。意见的 id 沿用上面列出的 id；不要自己新建 findings 或加别的字段，裁定由主执行者另做。", ""]
     return "\n".join(lines)
 
 

@@ -22,7 +22,7 @@ python <vp-verify 目录>/scripts/verify.py packet <任务名> [--text-file <只
 - 有子 agent：启动一个**新的**子 agent（不是分叉当前会话，分叉会继承草稿），只把 `verify-packet.md` 和来源材料的路径交给它。
 - 没有子 agent：换一个新会话做，或由用户自己核验。`verdicts.json` 的 `verifier` 写 `new-session` 或 `user`。
 - `fresh_context` 只在上面确实做到时才写 true。同一个会话里自己再读一遍不算。
-- 核验者对每条论断给出：证据是否支撑（`supported`）、措辞是否超出允许强度（`wording_exceeds`）、严重度（`tier`）、证据原文。读不到来源就写 `cannot-verify`，不猜。
+- 核验者对每条论断给出：证据是否支撑（`supported`）、措辞是否超出允许强度（`wording_exceeds`）、严重度（`tier`）、证据原文。读不到来源就写 `cannot-verify`，不猜；来源取到了但不足以支撑论断，写 `partial` 或 `no`；论断里的数值只能从某个文件读回、无法重新推导时写 `cannot-verify` 并注明“只读回了值”。
 
 严重度：HIGH 来源不存在或与论断直接矛盾；MED 暂时取不到来源；LOW 来源确实无法访问；EXPLAINED 已有具体可辩护的替代解释；none 无问题。**有 HIGH 时不得把论文报告为“已核验”。** 编造的引用永远不能是 EXPLAINED。
 

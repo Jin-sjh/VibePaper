@@ -17,6 +17,7 @@ USAGE = """Usage (run from the project root):
   python manifest.py record <key>...   write the current hash of each key into the manifest
   python manifest.py forget <key>...   remove keys from the manifest
   python manifest.py verify            compare every recorded key with the file on disk
+  python manifest.py progress          compare the preparation-phase record in .vp/state/workflow-state.md with the artifacts on disk
   python manifest.py version           compare the installed skill version with the one in the manifest
   python manifest.py stamp             write the installed skill version into the manifest
 
@@ -98,6 +99,34 @@ def save_manifest(manifest: dict) -> None:
     manifest_path().write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+PREP = {
+    "inventory": [".vp/artifacts/project/inventory.md"],
+    "diagnosis": [".vp/artifacts/project/diagnosis.md"],
+    "baseline": [".vp/artifacts/project/baseline.md", ".vp/artifacts/project/baseline.json"],
+    "claims": [".vp/state/claims.json"],
+}
+
+
+def progress() -> int:
+    """The agent writes workflow-state.md by hand and can leave it behind the artifacts. List both, flag a mismatch."""
+    state = Path(".vp/state/workflow-state.md")
+    record = state.read_text(encoding="utf-8", errors="replace") if state.is_file() else ""
+    waiting = "待前置阶段" in record
+    present = {k: [p for p in paths if Path(p).is_file()] for k, paths in PREP.items()}
+    for k, found in present.items():
+        print(f"{'found' if found else 'absent':<8}{k:<10}{', '.join(found)}")
+    print(f"record   {'says the preparation phase has not started (待前置阶段)' if waiting else 'does not say it has not started' if record else 'workflow-state.md is missing'}")
+    done = [k for k, f in present.items() if f]
+    if waiting and done:
+        print(f"MISMATCH the record still says 待前置阶段 but these artifacts exist: {done}. Read them, then correct the record before going on.")
+        return 1
+    if not waiting and record and len(done) < len(PREP):
+        print(f"MISMATCH the record does not say the preparation phase is pending, but these have no artifact: {[k for k in PREP if k not in done]}.")
+        return 1
+    print("The record and the artifacts agree.")
+    return 0
+
+
 def main(argv) -> int:
     command, keys = (argv[0] if argv else None), argv[1:]
     try:
@@ -129,6 +158,8 @@ def main(argv) -> int:
                 print(f"{state:<8}{key}")
             print(f"{problems} file(s) differ from the manifest." if problems else "All managed files match the manifest.")
             return 1 if problems else 0
+        elif command == "progress" and not keys:
+            return progress()
         elif command == "version" and not keys:
             installed = installed_version()
             recorded = load_manifest().get("version")

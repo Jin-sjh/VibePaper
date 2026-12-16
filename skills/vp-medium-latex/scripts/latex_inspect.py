@@ -336,6 +336,7 @@ def main(argv=None):
         for k, m in flags:
             print(f"FLAG {k}: {m}")
         print(f"{len(flags)} flag(s). Flags are risks to look at, not verdicts; the scripts read source, not the typeset PDF.")
+        return 1 if flags else 0
     elif a.cmd == "mirror":
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(mirror(proj), encoding="utf-8")

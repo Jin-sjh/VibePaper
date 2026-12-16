@@ -26,6 +26,14 @@
 
 本仓库的骨架（接入、升级、manifest、执行记录、Engine 的结构）从代码版 VibeRigor 的提交 `630b1fb`（main，v0.5.0）切出。代码版此后的骨架改进需要手工移植，移植时在这里记一行：移植了什么、对应代码版的哪个提交。
 
+## 0.12.2
+
+- **变化**：清理试跑中记下的小问题。`latex_inspect.py audit` 有风险项时退出码为 1（此前恒为 0，只看退出码会漏），`labels`、`cites`、`audit`、`compile` 的退出码含义写进 `vp-medium-latex`；`fixcheck.py invariants` 把 LaTeX 的 `87.3\%` 当作带单位的数字；`restructure.py check-plan` 可以按顺序收多个文件；`assemble.py gate` 不再输出多余的 “PASS INFO”；`manifest.py` 新增 `progress`，核对执行记录里的“待前置阶段”与 `.vp/` 里前置阶段产物是否矛盾；核验包里分清 `cannot-verify`（读不到来源、只能读回数值）与 `partial`/`no`（取到来源但不足以支撑），并去掉让核验者自建 `findings` 的说法；`vp-medium-latex` 的“工作区是否干净”改为只看论文文件。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：重装全部 Skill 目录。依赖 `audit` 退出码 0 的自写脚本要改。
+- **进行中的任务**：无影响。
+
 ## 0.12.1
 
 - **变化**：在真实 Word 生成的测试论文上试跑后修了四处。`docx_inspect.py audit` 检查每个 run 的直接格式（此前只看第一个，段落后半被手改会漏报）；新增 `heading_like_body` 标记，找出“3.2 融合检索”这类手打的、没套标题样式的标题（它们不在大纲和目录里）；内置镜像不再把目录行混进正文，并在 `warning` 里说明目录行数和修订被怎样处理；`verify.py sweep` 认得中文 Word 默认的题注标签“图表 1”。

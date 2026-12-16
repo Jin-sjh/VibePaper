@@ -65,6 +65,13 @@ class Latex(unittest.TestCase):
         self.assertEqual(self.sh("labels", "main.tex").returncode, 0)
         self.assertEqual(self.sh("cites", "main.tex").returncode, 0)
 
+    def test_audit_exit_code_follows_the_flags(self):
+        self.assertEqual(self.sh("audit", "main.tex").returncode, 1)
+        self.w("main.tex", MAIN.replace("图 3-1 和 ", "图~\\ref{ch:method} 和 ").replace("\\cite{a,b}", "\\cite{a,b,unused}").replace("% TODO later", ""))
+        self.w("chap/method.tex", METHOD.replace("\\ref{sec:zz}", "\\ref{sec:d}").replace("\\cite{c}", "\\cite{a}"))
+        r = self.sh("audit", "main.tex")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
     def test_audit_flags(self):
         r = self.sh("audit", "main.tex").stdout
         for flag in ("hardcoded_ref", "todo", "undefined_ref", "undefined_cite"):

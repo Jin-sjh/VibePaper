@@ -5,7 +5,7 @@
 ## 已验证
 
 - **安装命令（Claude Code）**：2026-12-07 在一个空的临时 Git 项目里执行 `npx --yes skills add Jin-sjh/VibePaper --skill "*" --agent claude-code --copy -y`。27 个 Skill、90 个文件（含 `scripts/`、`assets/`、`references/` 子目录）全部复制，内容与仓库一致（比对时忽略换行符）；从安装位置运行 `detect_env.py` 和 `version.py` 正常。测的是提交 `fb5bb05`；当时仓库名还是 `vibe-paper`，经 GitHub 重定向安装，改名为 `VibePaper` 之后没有重测。
-- **自动化测试**：`python -m unittest discover -s tests` 共 191 个用例通过，`python tools/check.py` 通过。测试数据全部是合成的（合成 `.docx`、合成论断和引用记录），不含任何真实论文。
+- **自动化测试**：`python -m unittest discover -s tests` 共 195 个用例通过，`python tools/check.py` 通过。测试数据全部是合成的（合成 `.docx`、合成论断和引用记录），不含任何真实论文。
 - **CI**：`.github/workflows/check.yml` 在提交 `5636f3b` 上的第一次运行通过（ubuntu、Python 3.12，自检加全部单元测试）；具体用例数和耗时需登录 GitHub 才能看日志，没有核对。
 - **引用核验的联网查证**：只抽测过几条真实引用，其余用合成数据测。
 
@@ -51,3 +51,4 @@
 | — | 规则澄清：前置阶段未完成时的处理、“触及论断”的界定、小问题的任务名可选 | v0.11.0 |
 | — | 全文一致性检查（摘要结论的数字对正文、禁用措辞、同名词不同数字、登记的术语写法）并接入最终门 | v0.12.0 |
 | — | 在真实 Word 生成的测试论文上试跑，修 Word 线四处问题 | v0.12.1 |
+| — | 清理试跑记下的小问题（audit 退出码、`\%` 单位、多文件 check-plan、记录与产物核对等） | v0.12.2 |

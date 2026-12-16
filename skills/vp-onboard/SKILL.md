@@ -25,7 +25,7 @@ description: 为目标论文项目接入、更新或升级 VibeRigor-Paper 工�
 
 未初始化的项目按 [manifest 模板](assets/manifest-template.json) 建清单（填入项目类型、起点、载体、形态、主文件），按 [执行记录模板](assets/workflow-state-template.md) 建执行记录，然后在执行记录里登记本次执行段。执行记录只由本入口和之后的主执行者写，两个模块不写。
 
-已初始化的项目先在项目根运行 `python <本 Skill 的目录>/scripts/manifest.py verify`（Claude Code 下是 `python .claude/skills/vp-onboard/scripts/manifest.py verify`），被用户改过的受管文件按协议的“更新前对比”先问清怎么合并。再运行同一个脚本的 `version`（刚建的清单 `version` 是空，`step` 为 `major` 属正常，不提示升级，到第 5 节 `stamp` 之后才变成 `none`）：范围不是升级而 `step` 不是 `none` 时，告诉用户装着的 Skill 与项目记的版本不同，建议改为升级；用户坚持原范围就照做，不改 manifest 里的版本号。
+已初始化的项目先在项目根运行 `python <本 Skill 的目录>/scripts/manifest.py progress`（执行记录和前置阶段产物对不上时输出 MISMATCH，先读产物、改正记录再继续），再运行 `python <本 Skill 的目录>/scripts/manifest.py verify`（Claude Code 下是 `python .claude/skills/vp-onboard/scripts/manifest.py verify`），被用户改过的受管文件按协议的“更新前对比”先问清怎么合并。再运行同一个脚本的 `version`（刚建的清单 `version` 是空，`step` 为 `major` 属正常，不提示升级，到第 5 节 `stamp` 之后才变成 `none`）：范围不是升级而 `step` 不是 `none` 时，告诉用户装着的 Skill 与项目记的版本不同，建议改为升级；用户坚持原范围就照做，不改 manifest 里的版本号。
 
 项目是 Git 仓库且工作区有未提交的改动时告诉用户，问清是先提交、先搁置，还是带着继续。**论文主文件是 Word 时**，接入前提醒用户先另存一份带时间戳的副本作为接入前的备份；接入本身不修改论文主文件。备份的位置和能否打开此时只记录用户的说法，不核查；已有内容起点的备份核查在前置阶段的第一步。
 

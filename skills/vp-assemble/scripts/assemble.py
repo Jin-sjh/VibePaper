@@ -110,7 +110,7 @@ def gate_lines(root, mirror=None):
     add(code == 0, "citation gate passes" if code == 0 else f"citation gate: {last_line(text) or 'failed'}")
     info = [l for l in text.splitlines() if l.startswith("INFO")]
     if info:
-        add(True, info[0])
+        add(True, info[0].replace("INFO ", "", 1))
     # 4 ledger
     code, text = run("vp-ai-ledger/scripts/ledger.py", "gate", "--tasks", root=root)
     add(code == 0, "AI ledger gate passes (every started task has an entry or a none record)" if code == 0 else f"AI ledger: {last_line(text) or 'failed'}")
