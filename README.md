@@ -204,6 +204,8 @@ npx --yes skills add Jin-sjh/VibePaper --skill "*" --agent claude-code --copy -y
 
 用 Codex 的话把 `claude-code` 换成 `codex`：Skill 能装，入口文件写 `AGENTS.md`，但 Codex 这条路径还没有实测过。命令会把所有 `vp-` Skill 复制到项目的技能目录（Claude Code 是 `.claude/skills/`，Codex 是 `.agents/skills/`），并在项目根生成 `skills-lock.json`。第一次用 Skills CLI 时可以先运行 `npx --yes skills add --help` 确认参数。
 
+其他 Agent 的安装指令，以及全部 `--agent` 取值与安装目录的对照表，见[各 Agent 的安装指令](docs/install-commands.md)。
+
 项目同时用了代码版 VibeRigor（`vr-` 前缀）时，两套 Skill 可以并存，入口文件里的受管区块互不干扰。
 
 ### 2. 接入项目
